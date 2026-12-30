@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin - return0</title>
-  <link rel="icon" href="favicon.svg?v=7">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="icon" href="favicon.svg?v=8">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <a href="edit-questions.html">Edit questions</a> <span id="account"></span></header>
   <main class="list-page">
-    <h1>Check saved answers</h1>
+    <h1>Admin</h1>
     <p id="message" role="status">Loading...</p>
 
     <div id="admin-area" hidden>
+      <h2>Check saved answers</h2>
       <p>This runs saved code again with the same compiler and tests. Answers that fail lose their point. You can close the page at any time, because each result is saved straight away.</p>
       <div class="buttons">
         <button id="check-new" class="main-button">Check new answers</button>
@@ -27,17 +28,36 @@
       <h2>Could not be checked</h2>
       <p>These keep their points. Try again later, or read the code yourself.</p>
       <div id="unknown"></div>
+
+      <h2>Change names</h2>
+      <p>Use this for a rude name, or when someone made a mistake in their username.</p>
+      <div class="edit-form">
+        <label for="search">Search</label>
+        <input id="search" autocomplete="off" placeholder="Part of a name">
+        <label for="person">Person</label>
+        <select id="person"></select>
+        <form id="names-form" hidden>
+          <label for="new-username">Username</label>
+          <input id="new-username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20">
+          <label for="new-name">Display name (empty takes them off the leaderboard)</label>
+          <input id="new-name" autocomplete="off" maxlength="20">
+          <div class="buttons"><button id="save-names" class="main-button">Save names</button></div>
+          <p>If you change the display name, they can't change it themselves for a month.</p>
+        </form>
+        <p id="names-status" role="status"></p>
+      </div>
     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-  <script src="config.js?v=7"></script>
-  <script src="account.js?v=7"></script>
-  <script src="storage.js?v=7"></script>
-  <script src="load-questions.js?v=7"></script>
-  <script src="questions.js?v=7"></script>
-  <script src="c-runner.js?v=7"></script>
-  <script src="checker.js?v=7"></script>
-  <script src="admin.js?v=7"></script>
+  <script src="config.js?v=8"></script>
+  <script src="account.js?v=8"></script>
+  <script src="storage.js?v=8"></script>
+  <script src="load-questions.js?v=8"></script>
+  <script src="questions.js?v=8"></script>
+  <script src="c-runner.js?v=8"></script>
+  <script src="checker.js?v=8"></script>
+  <script src="admin-names.js?v=8"></script>
+  <script src="admin.js?v=8"></script>
 </body>
 </html>

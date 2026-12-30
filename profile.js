@@ -56,8 +56,8 @@ function showNameForm() {
 
   byId("name").value = profile.display_name || profile.last_display_name || "";
   byId("name").readOnly = locked;
-  // Someone who left the leaderboard may still come back with their last name.
-  byId("save-name").disabled = locked && Boolean(profile.display_name);
+  // Someone who left the leaderboard may still come back with their last name, if they have one.
+  byId("save-name").disabled = locked && (Boolean(profile.display_name) || !profile.last_display_name);
   byId("leave").hidden = !profile.display_name; // only useful if they are on the leaderboard
 
   const date = lockedUntil.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });

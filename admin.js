@@ -37,6 +37,7 @@ async function start() {
   byId("check-all").onclick = () => check(true);
   setButtons(false);
   byId("admin-area").hidden = false;
+  startNames(); // in admin-names.js. It works by itself, so we don't wait for it.
 
   try {
     await loadLatestQuestions();
