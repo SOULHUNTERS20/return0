@@ -21,7 +21,11 @@ function getSolved() {
 
 // Gives back true if it was saved.
 async function markSolved(id, code) {
-  if (user) return saveAnswer(id, code);
+  if (user) {
+    const saved = await saveAnswer(id, code);
+    if (saved) removeGuestCopy(id, code);
+    return saved;
+  }
 
   const solved = getGuestSolved();
   if (!solved.includes(id)) {
@@ -29,6 +33,18 @@ async function markSolved(id, code) {
     localStorage.setItem(SOLVED_KEY, JSON.stringify(solved));
   }
   return true;
+}
+
+// The answer is now in the account, so forget the copy made before logging in.
+// Otherwise it would still show after logging out, to whoever uses this computer next.
+function removeGuestCopy(id, code) {
+  const others = getGuestSolved().filter((solvedId) => solvedId !== id);
+  localStorage.setItem(SOLVED_KEY, JSON.stringify(others));
+
+  // Only remove the code if it is the same code. Different code may be someone's unfinished work.
+  if (localStorage.getItem("return0-code-" + id) === code) {
+    localStorage.removeItem("return0-code-" + id);
+  }
 }
 
 // Looks for code in this order: this browser, the account, then work done before logging in.
