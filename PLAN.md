@@ -68,7 +68,7 @@ JSCPP was also tested and rejected. It failed on `int main(void)`, `%lf`, `scanf
 - Test every question with a correct solution and a wrong one
 - README with a screenshot and how it works
 
-### Phase 2: login and saved progress (code built, Supabase and Google not set up yet)
+### Phase 2: login and saved progress (built, real login tested by the owner on their computer)
 
 - Supabase login with Google
 - Tables: profiles, questions, submissions
