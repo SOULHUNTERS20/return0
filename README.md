@@ -33,6 +33,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `account.js` | Login, and saving solved questions to the account |
 | `config.js` | The address and public key of the Supabase project |
 | `database.sql` | The database tables and security rules |
+| `server.py` | Runs the site on your own computer |
 | `style.css` | Colours and layout |
 
 ## Run it on your computer
@@ -40,7 +41,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 You need Python. In this folder, run:
 
 ```
-python -m http.server 8000 --bind 127.0.0.1
+python server.py
 ```
 
 Then open http://localhost:8000
