@@ -23,7 +23,9 @@ Without login, code and solved questions are saved in the browser with `localSto
 |---|---|
 | `index.html`, `index.js` | Home page with the list of questions |
 | `question.html`, `question.js` | Question page with the editor, Run and Submit |
-| `questions.js` | All the questions and their tests |
+| `load-questions.js` | Gets the questions from the database |
+| `questions.js` | Backup copy of the first 15 questions, used if the database is down |
+| `edit-questions.html`, `edit-questions.js` | Page where the admin adds and edits questions |
 | `checker.js` | Decides whether the output is correct |
 | `c-runner.js` | Starts the two workers and handles the time limit |
 | `compiler-worker.js` | Compiles C code |
@@ -35,9 +37,10 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `leaderboard.html`, `leaderboard.js` | Display names and the leaderboard |
 | `database.sql` | The database tables and security rules |
 | `admin.html`, `admin.js` | Admin page that runs saved answers again to catch fake scores |
-| `database-questions.sql` | Adds new questions to the database |
+| `database-questions.sql` | Adds the loop questions to the database |
 | `database-leaderboard.sql` | Rules for display names, and the function that counts scores |
 | `database-admin.sql` | Rules for the admin and for failed answers |
+| `database-editor.sql` | Moves the questions and tests into the database, with rules for editing them |
 | `server.py` | Runs the site on your own computer |
 | `style.css` | Colours and layout |
 
