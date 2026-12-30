@@ -48,6 +48,7 @@ async function loadSavedAnswers() {
   }
   for (const row of data) {
     savedAnswers[row.question_id] = row.code;
+    removeGuestCopy(row.question_id, row.code); // in storage.js
   }
 }
 
