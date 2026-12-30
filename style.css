@@ -1,0 +1,59 @@
+/* Colours and sizes used in many places */
+:root {
+  --text: #1d2733;
+  --line: #cbd3dc;
+  --soft: #f1f4f7;
+  --blue: #0b5cad;
+  --green: #17703a;
+  --red: #b3261e;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none; }
+
+body { margin: 0; color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+a { color: var(--blue); }
+
+header { display: flex; align-items: center; gap: 24px; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+.logo { color: var(--text); font: bold 20px monospace; text-decoration: none; }
+
+h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+h2 { margin: 24px 0 4px; font-size: 17px; }
+h3 { margin: 8px 0 4px; font-size: 14px; font-weight: normal; }
+p { margin: 0 0 12px; }
+
+.pass { color: var(--green); }
+.fail { color: var(--red); }
+
+/* Home page */
+.list-page { max-width: 720px; margin: 0 auto; padding: 32px 24px; }
+.list-page ul { margin: 0; padding: 0; list-style: none; }
+.list-page li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.list-page li a { flex: 1; padding: 10px 0; }
+.list-page li span { padding: 10px 0; }
+.count { font-weight: bold; }
+
+/* Question page: question on the left, code on the right */
+.question-page { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; padding: 24px; }
+.question-page section { min-width: 0; }
+
+pre, #input { width: 100%; margin: 0; padding: 10px; font: 14px/1.5 monospace; }
+pre { background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+#example-input, #example-output { margin-bottom: 12px; }
+#input { border: 1px solid var(--line); }
+#output, #results pre { max-height: 300px; overflow: auto; }
+#results { padding-left: 24px; }
+#results li { margin-bottom: 12px; }
+
+.CodeMirror { height: 380px; border: 1px solid var(--line); font: 15px/1.5 monospace; }
+label { display: block; margin: 16px 0 4px; }
+
+.buttons { display: flex; gap: 12px; margin: 12px 0; }
+button { padding: 9px 22px; border: 1px solid var(--blue); border-radius: 4px; background: white; color: var(--blue); font: inherit; cursor: pointer; }
+.main-button { background: var(--blue); color: white; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+/* Narrow windows: put the code under the question */
+@media (max-width: 800px) {
+  .question-page { grid-template-columns: 1fr; }
+}

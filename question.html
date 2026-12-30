@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>return0</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/lib/codemirror.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="index.html">return0</a> <a href="index.html">All questions</a></header>
+  <main class="question-page">
+    <section>
+      <h1 id="title"></h1>
+      <p id="text"></p>
+      <h2>Input</h2>
+      <p id="input-info"></p>
+      <h2>Output</h2>
+      <p id="output-info"></p>
+      <h2>Example</h2>
+      <h3>Input</h3>
+      <pre id="example-input"></pre>
+      <h3>Output</h3>
+      <pre id="example-output"></pre>
+      <p>Print only what is asked. Extra text such as "Enter a number" will fail the tests.</p>
+    </section>
+
+    <section>
+      <div id="editor"></div>
+
+      <label for="input">Your input (used by Run)</label>
+      <textarea id="input" rows="3" spellcheck="false"></textarea>
+
+      <div class="buttons">
+        <button id="run" disabled>Run</button>
+        <button id="submit" class="main-button" disabled>Submit</button>
+      </div>
+      <p id="status" role="status"></p>
+
+      <div id="messages-area" hidden>
+        <h2>Compiler messages</h2>
+        <pre id="messages"></pre>
+      </div>
+      <div id="output-area" hidden>
+        <h2>Your output</h2>
+        <pre id="output"></pre>
+      </div>
+      <ol id="results"></ol>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/lib/codemirror.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/mode/clike/clike.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/edit/closebrackets.min.js"></script>
+  <script src="questions.js"></script>
+  <script src="storage.js"></script>
+  <script src="c-runner.js"></script>
+  <script src="checker.js"></script>
+  <script src="question.js"></script>
+</body>
+</html>
