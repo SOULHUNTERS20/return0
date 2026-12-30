@@ -71,7 +71,10 @@ function makeLink(question, text) {
 function makeTopic(name, questions) {
   const about = document.createElement("div");
   about.append(makeElement("h2", name));
-  if (!(user && accountProblem)) about.append(makeElement("p", countSolved(questions)));
+  if (!(user && accountProblem)) {
+    const allSolved = questions.every((question) => question.state === "solved");
+    about.append(makeElement("p", allSolved ? "✓ All solved" : countSolved(questions), allSolved ? "complete" : ""));
+  }
 
   const items = document.createElement("ul");
   for (const question of questions) {
@@ -90,8 +93,11 @@ function makeTopic(name, questions) {
   return section;
 }
 
-// The top of the page: a square for each question, and a button to the next one.
+// The top of the page: a button to the next question, and a square for each question (or the demo).
 function showProgress(questions) {
+  const started = questions.some((question) => question.state !== "new");
+  document.getElementById("board").hidden = !started;
+  document.getElementById("demo").hidden = started;
   document.getElementById("count").textContent = countSolved(questions);
 
   const progress = document.getElementById("progress");
@@ -107,7 +113,6 @@ function showProgress(questions) {
   const next = questions.find((question) => question.state !== "solved");
   if (next) {
     const button = document.getElementById("next");
-    const started = questions.some((question) => question.state === "solved");
     button.textContent = (started ? "Continue with " : "Start with ") + next.title;
     button.href = "question.html?id=" + next.id;
     button.hidden = false;

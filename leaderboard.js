@@ -35,6 +35,8 @@ async function loadName() {
   const { data, error } = await db.from("profiles").select("display_name").eq("id", user.id).single();
   if (error) return false;
   showName(data.display_name);
+  // People who already chose a name want to see the scores first, so the name box goes below.
+  byId("board").classList.toggle("joined", Boolean(data.display_name));
   return true;
 }
 

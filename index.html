@@ -18,7 +18,19 @@
           <a id="next" class="button main-button" hidden></a>
           <p id="account-note"></p>
         </div>
-        <div>
+        <!-- Someone new sees this demo. Someone who has solved a question sees their progress. -->
+        <div id="demo" class="demo" aria-hidden="true" hidden>
+          <pre><span class="line"><i class="purple">#include &lt;stdio.h&gt;</i></span>
+<span class="line"> </span>
+<span class="line"><i class="blue">int</i> main() {</span>
+<span class="line">    <i class="blue">int</i> tea = <i class="orange">3</i>;</span>
+<span class="line">    printf(<i class="green">"%d rupees"</i>, tea * <i class="orange">10</i>);</span>
+<span class="line">    <i class="yellow">return</i> <i class="orange">0</i>;</span>
+<span class="line">}</span></pre>
+          <p class="demo-output">30 rupees</p>
+          <p class="demo-result">✓ Solved</p>
+        </div>
+        <div id="board" hidden>
           <p id="count" class="count"></p>
           <div id="progress"></div>
         </div>

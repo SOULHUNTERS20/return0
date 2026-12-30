@@ -85,6 +85,7 @@ async function work(code, nextStep) {
   setButtons(false);
   byId("results").textContent = "";
   byId("output-area").hidden = true;
+  byId("next").hidden = true;
   showStatus("Compiling...");
 
   const { program, messages } = await compileC(code);
@@ -96,7 +97,8 @@ async function work(code, nextStep) {
   } else {
     showStatus("Your code has an error. Read the compiler messages.", "fail");
   }
-  byId("status").scrollIntoView({ block: "nearest" }); // on a small screen, make sure the result is seen
+  // On a small screen, make sure the result (and the Next button, if there is one) is seen.
+  (byId("next").hidden ? byId("status") : byId("next")).scrollIntoView({ block: "nearest" });
   setButtons(true);
 }
 
@@ -125,12 +127,45 @@ async function checkAllTests(program, code) {
     const saved = await markSolved(id, code);
     if (saved) {
       showStatus("Solved! All " + total + " tests passed.", "pass");
+      showNext();
+      celebrate();
     } else {
       showStatus("All tests passed, but it could not be saved to your account. Press Submit to try again.", "fail");
     }
   } else {
     showStatus(passed + " of " + total + " tests passed.", "fail");
   }
+}
+
+// Shows a button to the next question that isn't solved yet.
+function showNext() {
+  const solved = getSolved();
+  const place = QUESTIONS.indexOf(question);
+  const inOrder = [...QUESTIONS.slice(place + 1), ...QUESTIONS.slice(0, place)]; // after the last one, start again
+  const next = inOrder.find((item) => item.published !== false && !solved.includes(item.id));
+
+  byId("next").textContent = next ? "Next: " + next.title + " →" : "You solved everything! See all questions →";
+  byId("next").href = next ? "question.html?id=" + next.id : "index.html";
+  byId("next").hidden = false;
+}
+
+// Lets zeros fall down the page for a moment, because return 0 means success.
+function celebrate() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; // some people get dizzy from movement
+
+  const party = document.createElement("div");
+  party.className = "party";
+  party.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 40; i++) {
+    const zero = document.createElement("span");
+    zero.textContent = "0";
+    zero.style.left = Math.random() * 100 + "%";
+    zero.style.fontSize = 18 + Math.random() * 34 + "px";
+    zero.style.animationDelay = Math.random() * 0.7 + "s";
+    party.append(zero);
+  }
+  document.body.append(party);
+  setTimeout(() => party.remove(), 3000);
 }
 
 // Builds one line of the results. A failed test also shows what went wrong.
