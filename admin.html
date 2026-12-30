@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - return0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="index.html">return0</a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
+  <main class="list-page">
+    <h1>Check saved answers</h1>
+    <p id="message" role="status">Loading...</p>
+
+    <div id="admin-area" hidden>
+      <p>This runs saved code again with the same compiler and tests. Answers that fail lose their point. You can close the page at any time, because each result is saved straight away.</p>
+      <div class="buttons">
+        <button id="check-new" class="main-button">Check new answers</button>
+        <button id="check-all">Check everything again</button>
+      </div>
+      <p>Use "Check everything again" after changing a question's tests.</p>
+      <p id="counts" class="count"></p>
+
+      <h2>Failed the check</h2>
+      <div id="failed"></div>
+      <h2>Could not be checked</h2>
+      <p>These keep their points. Try again later, or read the code yourself.</p>
+      <div id="unknown"></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="account.js"></script>
+  <script src="storage.js"></script>
+  <script src="questions.js"></script>
+  <script src="c-runner.js"></script>
+  <script src="checker.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -43,6 +43,9 @@ th:first-child, td:first-child { width: 70px; padding-left: 8px; }
 .me { background: var(--soft); font-weight: bold; }
 #name { width: 260px; padding: 9px; border: 1px solid var(--line); font: inherit; }
 
+/* Admin page */
+summary { padding: 8px 0; cursor: pointer; }
+
 /* Question page: question on the left, code on the right */
 .question-page { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; padding: 24px; }
 .question-page section { min-width: 0; }
