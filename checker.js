@@ -6,7 +6,7 @@ function cleanOutput(text) {
   return lines.join("\n").trimEnd();
 }
 
-// Runs one test and gives back { passed, output, problem }.
+// Runs one test and gives back { passed, output, problem, broken }.
 async function runTest(program, test) {
   const result = await runC(program, test.input);
   const sameOutput = cleanOutput(result.output) === cleanOutput(test.output);
@@ -14,5 +14,6 @@ async function runTest(program, test) {
     passed: result.problem === "" && sameOutput,
     output: result.output,
     problem: result.problem,
+    broken: result.broken,
   };
 }
