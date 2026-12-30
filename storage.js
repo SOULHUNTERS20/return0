@@ -49,7 +49,7 @@ function removeGuestCopy(id, code) {
 
 // Looks for code in this order: this browser, the account, then work done before logging in.
 function getSavedCode(id) {
-  return localStorage.getItem(codeKey(id)) || savedAnswers[id] || localStorage.getItem("return0-code-" + id);
+  return localStorage.getItem(codeKey(id)) || savedAnswers[id] || failedAnswers[id] || localStorage.getItem("return0-code-" + id);
 }
 
 function saveCode(id, code) {

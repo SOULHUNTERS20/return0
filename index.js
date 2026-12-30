@@ -29,6 +29,9 @@ function showList() {
     if (solved.includes(question.id)) {
       mark.className = "pass";
       mark.textContent = "✓ Solved";
+    } else if (failedAnswers[question.id]) {
+      mark.className = "fail";
+      mark.textContent = "Failed a recheck. Submit again.";
     } else if (user && guestSolved.includes(question.id)) {
       // Solved in this browser before logging in, so the account doesn't have it.
       mark.textContent = "Submit again to save";

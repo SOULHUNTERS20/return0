@@ -3,6 +3,7 @@
 
 let user = null;         // the person who is logged in, or null
 let savedAnswers = {};   // their solved questions, like { "id-card": "#include..." }
+let failedAnswers = {};  // answers that failed the admin's recheck, in the same form
 let accountProblem = ""; // a message for the student if something went wrong
 
 // "db" is our connection to Supabase. It is null if login is not set up yet.
@@ -39,7 +40,7 @@ async function loadSavedAnswers() {
   // We don't ask for one person's rows here. The database rules only ever give us our own.
   const { data, error } = await db
     .from("submissions")
-    .select("question_id, code")
+    .select("question_id, code, check_result")
     .abortSignal(AbortSignal.timeout(10000)); // give up after 10 seconds
 
   if (error) {
@@ -47,6 +48,10 @@ async function loadSavedAnswers() {
     return;
   }
   for (const row of data) {
+    if (row.check_result === "failed") {
+      failedAnswers[row.question_id] = row.code;
+      continue; // it doesn't count as solved
+    }
     savedAnswers[row.question_id] = row.code;
     removeGuestCopy(row.question_id, row.code); // in storage.js
   }
@@ -54,6 +59,15 @@ async function loadSavedAnswers() {
 
 // Gives back true if the answer is safely in the database.
 async function saveAnswer(id, code) {
+  // If an earlier answer failed the recheck, remove it to make room for this one.
+  // The database only lets us remove our own failed answers.
+  const removal = await db
+    .from("submissions")
+    .delete()
+    .match({ user_id: user.id, question_id: id, check_result: "failed" })
+    .abortSignal(AbortSignal.timeout(10000));
+  if (removal.error) return false;
+
   // If this question is already there, the database keeps the first answer.
   const { error } = await db
     .from("submissions")
@@ -61,6 +75,7 @@ async function saveAnswer(id, code) {
     .abortSignal(AbortSignal.timeout(10000));
 
   if (error) return false;
+  delete failedAnswers[id];
   if (!savedAnswers[id]) savedAnswers[id] = code;
   return true;
 }
