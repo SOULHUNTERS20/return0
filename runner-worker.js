@@ -28,20 +28,19 @@ onmessage = async function (event) {
   const stderr = new ConsoleStdout(print);
   const wasi = new WASI(["main"], [], [stdin, stdout, stderr]);
 
-  let text;
+  let problem = ""; // stays empty if nothing goes wrong
   try {
     const { instance } = await WebAssembly.instantiate(program, {
       wasi_snapshot_preview1: wasi.wasiImport,
     });
     postMessage({ type: "started" });
-    const exitCode = wasi.start(instance);
-    text = "Finished. main returned " + exitCode + ".";
+    wasi.start(instance);
   } catch (error) {
     if (error instanceof TooMuchOutput) {
-      text = "Stopped: the program printed too much. Is there an infinite loop?";
+      problem = "Stopped because the program printed too much. Is there an infinite loop?";
     } else {
-      text = "The program crashed: " + error.message;
+      problem = "The program crashed: " + error.message;
     }
   }
-  postMessage({ type: "finished", text: text });
+  postMessage({ type: "finished", problem: problem });
 };
