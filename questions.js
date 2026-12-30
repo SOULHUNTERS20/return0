@@ -1,0 +1,158 @@
+// All the questions. To add one, copy a block, change every part,
+// and give it a new id. The first test is also shown as the example.
+// \n means "new line".
+
+const QUESTIONS = [
+  // ---------- Input and output ----------
+  {
+    id: "id-card",
+    title: "ID card",
+    topic: "Input and output",
+    text: "The library prints a small card for each student. Read a roll number and a section letter, then print them on two lines.",
+    input: "A whole number and a capital letter, separated by a space.",
+    output: "Roll: followed by the number, then Section: followed by the letter on the next line.",
+    tests: [
+      { input: "42 B", output: "Roll: 42\nSection: B" },
+      { input: "7 A", output: "Roll: 7\nSection: A" },
+      { input: "1205 F", output: "Roll: 1205\nSection: F" },
+      { input: "300\nC", output: "Roll: 300\nSection: C" },
+    ],
+  },
+  {
+    id: "swap-seats",
+    title: "Swap seats",
+    topic: "Input and output",
+    text: "Two friends want to exchange seats before a lecture starts. Read their two seat numbers and print them in the opposite order.",
+    input: "Two whole numbers, separated by a space.",
+    output: "The second number, a space, then the first number.",
+    tests: [
+      { input: "12 35", output: "35 12" },
+      { input: "8 3", output: "3 8" },
+      { input: "50 50", output: "50 50" },
+      { input: "1 100", output: "100 1" },
+    ],
+  },
+  {
+    id: "form-date",
+    title: "Date on a form",
+    topic: "Input and output",
+    text: "A college form needs every date in the same style. Read a day, a month and a year, and print them joined with dashes. The day and the month must always have two digits.",
+    input: "Three whole numbers: day, month and year. The year has four digits.",
+    output: "The date as DD-MM-YYYY.",
+    tests: [
+      { input: "5 8 2026", output: "05-08-2026" },
+      { input: "15 11 2025", output: "15-11-2025" },
+      { input: "1 12 2024", output: "01-12-2024" },
+      { input: "30 4 2027", output: "30-04-2027" },
+    ],
+  },
+
+  // ---------- Arithmetic ----------
+  {
+    id: "canteen-bill",
+    title: "Canteen bill",
+    topic: "Arithmetic",
+    text: "At the canteen, a samosa costs 15 rupees and a cup of tea costs 10 rupees. Read how many of each a group bought, and print the total bill.",
+    input: "Two whole numbers: samosas, then cups of tea.",
+    output: "The total in rupees, as a number only.",
+    tests: [
+      { input: "2 3", output: "60" },
+      { input: "0 4", output: "40" },
+      { input: "5 0", output: "75" },
+      { input: "0 0", output: "0" },
+      { input: "120 85", output: "2650" },
+    ],
+  },
+  {
+    id: "movie-time",
+    title: "Movie time",
+    topic: "Arithmetic",
+    text: "A movie's length is given in minutes. Print it in hours and minutes.",
+    input: "One whole number: the length in minutes.",
+    output: "The hours, then h, then the minutes left over, then min, with single spaces between them.",
+    tests: [
+      { input: "135", output: "2 h 15 min" },
+      { input: "60", output: "1 h 0 min" },
+      { input: "45", output: "0 h 45 min" },
+      { input: "179", output: "2 h 59 min" },
+      { input: "0", output: "0 h 0 min" },
+    ],
+  },
+  {
+    id: "quiz-average",
+    title: "Quiz average",
+    topic: "Arithmetic",
+    text: "A student took three quizzes. Read the three marks and print their average with exactly two digits after the decimal point.",
+    input: "Three whole numbers, separated by spaces.",
+    output: "The average with two digits after the decimal point.",
+    tests: [
+      { input: "7 8 8", output: "7.67" },
+      { input: "10 10 10", output: "10.00" },
+      { input: "0 0 1", output: "0.33" },
+      { input: "9 4 6", output: "6.33" },
+      { input: "0 0 0", output: "0.00" },
+    ],
+  },
+  {
+    id: "locker-code",
+    title: "Locker code",
+    topic: "Arithmetic",
+    text: "A locker opens with the sum of the three digits on its door. Read the three-digit number and print the sum of its digits.",
+    input: "One whole number from 100 to 999.",
+    output: "The sum of its three digits.",
+    tests: [
+      { input: "274", output: "13" },
+      { input: "100", output: "1" },
+      { input: "999", output: "27" },
+      { input: "508", output: "13" },
+      { input: "360", output: "9" },
+    ],
+  },
+
+  // ---------- If-else ----------
+  {
+    id: "exam-entry",
+    title: "Exam entry",
+    topic: "If-else",
+    text: "A student may sit in the exam only if they attended at least 75 percent of the classes. Read how many classes were held and how many the student attended, and print the decision.",
+    input: "Two whole numbers: classes held (at least 1), then classes attended.",
+    output: "Allowed or Not allowed.",
+    tests: [
+      { input: "40 32", output: "Allowed" },
+      { input: "40 30", output: "Allowed" },
+      { input: "40 29", output: "Not allowed" },
+      { input: "3 2", output: "Not allowed" },
+      { input: "47 35", output: "Not allowed" },
+    ],
+  },
+  {
+    id: "coldest-city",
+    title: "Coldest city",
+    topic: "If-else",
+    text: "Read the morning temperatures of three cities and print the lowest one. Temperatures can be below zero.",
+    input: "Three whole numbers, separated by spaces.",
+    output: "The lowest temperature.",
+    tests: [
+      { input: "18 11 24", output: "11" },
+      { input: "5 9 7", output: "5" },
+      { input: "30 28 21", output: "21" },
+      { input: "-4 0 -9", output: "-9" },
+      { input: "6 6 6", output: "6" },
+    ],
+  },
+  {
+    id: "electricity-bill",
+    title: "Electricity bill",
+    topic: "If-else",
+    text: "A hostel charges for electricity in steps. Units 1 to 100 cost 3 rupees each. Units 101 to 300 cost 5 rupees each. Every unit above 300 costs 8 rupees. Read the units used and print the bill.",
+    input: "One whole number: the units used.",
+    output: "The bill in rupees, as a number only.",
+    tests: [
+      { input: "150", output: "550" },
+      { input: "80", output: "240" },
+      { input: "100", output: "300" },
+      { input: "300", output: "1300" },
+      { input: "350", output: "1700" },
+    ],
+  },
+];
