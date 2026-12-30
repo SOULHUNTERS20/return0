@@ -43,6 +43,7 @@ header a:not(.logo):hover { text-decoration: underline; text-decoration-color: v
 .logo { font: 800 21px var(--code); letter-spacing: -0.04em; }
 .logo b { margin-left: 3px; padding: 1px 6px; border-radius: 6px; background: var(--yellow); }
 #account { display: flex; align-items: center; gap: 14px; margin-left: auto; color: var(--quiet); font-size: 15px; }
+#account a { color: var(--text); overflow-wrap: anywhere; }
 #account button { padding: 7px 16px; }
 
 /* ---------- Buttons and boxes to type in ---------- */
@@ -185,17 +186,9 @@ div.CodeMirror span.CodeMirror-matchingbracket { background: #4b4a2c; color: whi
 
 /* ---------- Leaderboard ---------- */
 .wide { max-width: 1160px; }
-#board:not([hidden]).joined { display: flex; flex-direction: column; }
-.joined #name-form { order: 1; margin-top: 48px; }
-.joined .boards { margin-top: 0; }
 .boards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 56px; margin-top: 24px; }
 .boards section { min-width: 0; }
-.boards p, #name-form p { color: var(--quiet); }
-#name-form { margin-top: 24px; padding: 8px 28px 16px; border-radius: 16px; background: var(--soft); }
-#name { width: 280px; }
-#name-form #name-status { font-weight: 600; }
-#name-form .pass { color: var(--green); }
-#name-form .fail { color: var(--red); }
+.boards p, .name-form p { color: var(--quiet); }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th { color: var(--quiet); font-size: 14px; font-weight: 600; }
 th, td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
@@ -206,6 +199,20 @@ td:nth-child(2) { font-weight: 600; }
 .first td:first-child { border-radius: 12px 0 0 12px; }
 .first td:last-child { border-radius: 0 12px 12px 0; }
 .me:not(.first) td { background: var(--soft); font-weight: 700; }
+
+/* ---------- Profile ---------- */
+.name-form { margin-top: 24px; padding: 8px 28px 16px; border-radius: 16px; background: var(--soft); }
+.name-form input { width: 280px; }
+.name-form strong { color: var(--text); }
+.name-form [role="status"] { font-weight: 600; }
+.name-form .pass { color: var(--green); }
+.name-form .fail { color: var(--red); }
+#heading { overflow-wrap: anywhere; }
+#scores, #solved { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+#scores li { padding: 14px 22px; border-radius: 12px; background: var(--yellow); font-weight: 600; }
+#scores strong { font: 800 28px var(--heading); }
+#solved a { display: block; padding: 10px 18px; border-radius: 10px; background: var(--soft); font-weight: 600; text-decoration: none; }
+#solved a:hover { background: var(--yellow); }
 
 /* ---------- Admin pages ---------- */
 summary { padding: 12px 0; font-weight: 600; cursor: pointer; }

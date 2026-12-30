@@ -4,6 +4,7 @@
 let user = null;         // the person who is logged in, or null
 let savedAnswers = {};   // their solved questions, like { "id-card": "#include..." }
 let failedAnswers = {};  // answers that failed the admin's recheck, in the same form
+let profile = null;      // their names, like { username: "asha_1", display_name: "Asha" }
 let accountProblem = ""; // a message for the student if something went wrong
 
 // "db" is our connection to Supabase. It is null if login is not set up yet.
@@ -24,7 +25,7 @@ async function loadAccount() {
   const { data } = await db.auth.getSession();
   if (data.session) {
     user = data.session.user;
-    await loadSavedAnswers();
+    await Promise.all([loadSavedAnswers(), loadProfile()]);
   }
   showAccount();
 
@@ -34,6 +35,23 @@ async function loadAccount() {
     const oldId = user ? user.id : null;
     if (newId !== oldId) location.reload();
   });
+}
+
+async function loadProfile() {
+  // Here too, the database rules only give us our own row.
+  const { data } = await db
+    .from("profiles")
+    .select("username, display_name")
+    .eq("id", user.id)
+    .abortSignal(AbortSignal.timeout(10000))
+    .single();
+  profile = data; // null if it could not be loaded
+}
+
+// Gives back "Asha (asha_1)", or only one of the two names if the other is missing.
+function fullName(person) {
+  if (person.display_name && person.username) return person.display_name + " (" + person.username + ")";
+  return person.display_name || person.username;
 }
 
 async function loadSavedAnswers() {
@@ -88,11 +106,13 @@ function showAccount() {
   area.textContent = "";
 
   if (user) {
-    const email = document.createElement("span");
-    email.textContent = user.email;
+    const link = document.createElement("a");
+    link.href = "profile.html";
+    if (!profile) link.textContent = "My profile";
+    else link.textContent = profile.username ? fullName(profile) : "Choose a username";
     button.textContent = "Log out";
     button.onclick = logOut;
-    area.append(email, button);
+    area.append(link, button);
   } else {
     button.textContent = "Log in with Google";
     button.onclick = logIn;

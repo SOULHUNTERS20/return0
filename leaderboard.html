@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leaderboard - return0</title>
-  <link rel="icon" href="favicon.svg?v=5">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="icon" href="favicon.svg?v=6">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <span id="account"></span></header>
@@ -14,17 +14,7 @@
     <p id="message" role="status">Loading...</p>
 
     <div id="board" hidden>
-      <form id="name-form">
-        <label for="name">Your display name</label>
-        <div class="buttons">
-          <input id="name" autocomplete="off" maxlength="20">
-          <button class="main-button">Save name</button>
-          <button id="leave" type="button" hidden>Leave the leaderboard</button>
-        </div>
-        <p>Other logged-in students will see this name and your scores, never your email or code. Use 3 to 20 letters, numbers, spaces or _.</p>
-        <p id="name-status" role="status"></p>
-      </form>
-
+      <p id="join" hidden>You are not on the leaderboard yet. <a href="profile.html">Choose a display name</a> to join.</p>
       <div class="boards">
         <section>
           <h2>This week</h2>
@@ -46,9 +36,9 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-  <script src="config.js?v=5"></script>
-  <script src="account.js?v=5"></script>
-  <script src="storage.js?v=5"></script>
-  <script src="leaderboard.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script src="account.js?v=6"></script>
+  <script src="storage.js?v=6"></script>
+  <script src="leaderboard.js?v=6"></script>
 </body>
 </html>

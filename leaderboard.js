@@ -1,4 +1,4 @@
-// The leaderboard page: choosing a display name, and the three tables.
+// The leaderboard page: three tables of names and scores.
 
 const ROWS_SHOWN = 50;
 
@@ -13,14 +13,8 @@ async function start() {
     byId("message").textContent = "Log in to see who is on top this week, and to get your own place.";
     return;
   }
-  byId("name-form").onsubmit = function (event) {
-    event.preventDefault(); // stop the browser from reloading the page
-    saveName(byId("name").value.trim());
-  };
-  byId("leave").onclick = () => saveName(null);
-
-  const worked = (await loadName()) && (await loadBoard());
-  if (worked) {
+  if (await loadBoard()) {
+    byId("join").hidden = !profile || Boolean(profile.display_name);
     byId("message").textContent = "";
     byId("board").hidden = false;
   } else {
@@ -29,55 +23,10 @@ async function start() {
   }
 }
 
-// ---------- Display name ----------
-
-async function loadName() {
-  const { data, error } = await db.from("profiles").select("display_name").eq("id", user.id).single();
-  if (error) return false;
-  showName(data.display_name);
-  // People who already chose a name want to see the scores first, so the name box goes below.
-  byId("board").classList.toggle("joined", Boolean(data.display_name));
-  return true;
-}
-
-function showName(name) {
-  byId("name").value = name || "";
-  byId("leave").hidden = !name; // only useful if they are on the leaderboard
-}
-
-function showNameStatus(text, className) {
-  byId("name-status").textContent = text;
-  byId("name-status").className = className;
-}
-
-// A name of null takes the person off the leaderboard.
-async function saveName(name) {
-  const { error } = await db.from("profiles").update({ display_name: name }).eq("id", user.id);
-
-  // The database checks the name. These codes say which rule was broken.
-  if (error && error.code === "23505") {
-    showNameStatus("Someone already uses this name. Try another one.", "fail");
-  } else if (error && error.code === "23514") {
-    showNameStatus("Use 3 to 20 letters, numbers, single spaces or _.", "fail");
-  } else if (error) {
-    showNameStatus("The name could not be saved. Please try again.", "fail");
-  } else {
-    showName(name);
-    if (!name) {
-      showNameStatus("You are off the leaderboard. Your solved questions are safe.", "pass");
-    } else if (getSolved().length === 0) {
-      showNameStatus("Saved. You will appear here after you solve a question.", "pass");
-    } else {
-      showNameStatus("Saved.", "pass");
-    }
-    await loadBoard();
-  }
-}
-
 // ---------- Tables ----------
 
 async function loadBoard() {
-  // This runs the get_leaderboard function in database-leaderboard.sql.
+  // This runs the get_leaderboard function in database-usernames.sql.
   const { data, error } = await db.rpc("get_leaderboard");
   if (error) return false;
 
@@ -127,7 +76,7 @@ function showTable(id, everyone, scoreName, headings, getColumns) {
     // Show the top 50, and always show the student their own row.
     if (index >= ROWS_SHOWN && !person.is_me) return;
 
-    const name = person.display_name + (person.is_me ? " (you)" : "");
+    const name = fullName(person) + (person.is_me ? " · you" : "");
     const row = addRow(table, "td", [rank, name, ...getColumns(person)]);
     if (rank === 1) row.classList.add("first");
     if (person.is_me) row.classList.add("me");

@@ -34,7 +34,8 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `storage.js` | Remembers code and solved questions |
 | `account.js` | Login, and saving solved questions to the account |
 | `config.js` | The address and public key of the Supabase project |
-| `leaderboard.html`, `leaderboard.js` | Display names and the leaderboard |
+| `leaderboard.html`, `leaderboard.js` | The leaderboard |
+| `profile.html`, `profile.js` | Username, display name and solved questions |
 | `database.sql` | The database tables and security rules |
 | `admin.html`, `admin.js` | Admin page that runs saved answers again to catch fake scores |
 | `database-questions.sql` | Adds the loop questions to the database |
@@ -42,6 +43,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `database-admin.sql` | Rules for the admin and for failed answers |
 | `database-editor.sql` | Moves the questions and tests into the database, with rules for editing them |
 | `database-solutions.sql` | Model solutions, locked until a student solves the question |
+| `database-usernames.sql` | Usernames that can be chosen only once |
 | `server.py` | Runs the site on your own computer |
 | `favicon.svg` | The small icon in the browser tab |
 | `style.css` | Colours and layout |
