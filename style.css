@@ -166,6 +166,14 @@ pre { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--soft
 #solution-area p { color: var(--quiet); }
 #solution { margin-bottom: 16px; padding: 0; background: none; }
 
+/* What the compiler messages mean, in simple words */
+#explain-area { margin-top: 16px; padding: 14px 20px; border-left: 4px solid var(--yellow); border-radius: 0 12px 12px 0; background: var(--soft); }
+#explain-area h2 { margin: 0 0 6px; }
+#explain { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+
+#report-area { margin-top: 28px; border-top: 1px solid var(--line); }
+#report-text { width: 100%; }
+
 /* Colours inside the code editor */
 .CodeMirror { height: 340px; border: 1px solid var(--line); border-radius: 12px; background: #1d1f25; color: #f1f2f5; font: 16px/1.6 var(--code); }
 .CodeMirror-focused { border-color: var(--yellow); }
@@ -223,6 +231,12 @@ summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
 .test-row label { margin: 0; }
 .tick { margin: 0; }
 .tick input { width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--ink); }
+
+#reports { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+#reports li { padding: 16px 20px; border-radius: 12px; background: var(--soft); overflow-wrap: anywhere; }
+#reports a { font-weight: 700; }
+.report-text { margin: 6px 0; white-space: pre-wrap; }
+.report-about { color: var(--quiet); font-size: 15px; }
 
 /* ---------- Analytics ---------- */
 #all-time { margin-top: 16px; color: var(--quiet); }

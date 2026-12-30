@@ -38,7 +38,9 @@ async function start() {
   setButtons(false);
   byId("admin-area").hidden = false;
   localStorage.setItem("return0-dont-count", "yes"); // visits.js stops counting this browser
-  startNames(); // in admin-names.js. It works by itself, so we don't wait for it.
+  // These two work by themselves, so we don't wait for them.
+  startReports(); // in admin-reports.js
+  startNames(); // in admin-names.js
 
   try {
     await loadLatestQuestions();

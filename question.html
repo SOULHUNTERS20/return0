@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>return0</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/lib/codemirror.min.css">
-  <link rel="icon" href="favicon.svg?v=13">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="icon" href="favicon.svg?v=14">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
@@ -26,6 +26,22 @@
       <h3>Output</h3>
       <pre id="example-output"></pre>
       <p class="hint">Print only what is asked. Extra text such as "Enter a number" will fail the tests.</p>
+
+      <details id="report-area" hidden>
+        <summary>Report a problem</summary>
+        <p>Is something confusing, or does a test look wrong? Tell us here.</p>
+        <form id="report-form">
+          <label for="report-text">What is the problem?</label>
+          <textarea id="report-text" rows="4" maxlength="1000"></textarea>
+          <div class="buttons"><button id="send-report">Send</button></div>
+          <p>The person who runs return0 will see your message and your username.</p>
+          <p id="report-status" role="status"></p>
+        </form>
+        <div id="report-login">
+          <p>Log in to send a report. Your code will still be here.</p>
+          <button id="report-login-button">Log in with Google</button>
+        </div>
+      </details>
     </section>
 
     <section class="workspace">
@@ -45,6 +61,10 @@
         <button id="offer-login">Log in with Google</button>
       </div>
 
+      <div id="explain-area" hidden>
+        <h2 id="explain-title"></h2>
+        <ul id="explain"></ul>
+      </div>
       <div id="messages-area" hidden>
         <h2>Compiler messages</h2>
         <pre id="messages"></pre>
@@ -67,15 +87,17 @@
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/edit/matchbrackets.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/edit/closebrackets.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/runmode/runmode.min.js"></script>
-  <script src="questions.js?v=13"></script>
+  <script src="questions.js?v=14"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-  <script src="config.js?v=13"></script>
-  <script src="account.js?v=13"></script>
-  <script src="storage.js?v=13"></script>
-  <script src="load-questions.js?v=13"></script>
-  <script src="c-runner.js?v=13"></script>
-  <script src="checker.js?v=13"></script>
-  <script src="question.js?v=13"></script>
-  <script src="visits.js?v=13"></script>
+  <script src="config.js?v=14"></script>
+  <script src="account.js?v=14"></script>
+  <script src="storage.js?v=14"></script>
+  <script src="load-questions.js?v=14"></script>
+  <script src="c-runner.js?v=14"></script>
+  <script src="checker.js?v=14"></script>
+  <script src="explain-errors.js?v=14"></script>
+  <script src="report.js?v=14"></script>
+  <script src="question.js?v=14"></script>
+  <script src="visits.js?v=14"></script>
 </body>
 </html>

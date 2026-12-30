@@ -35,10 +35,6 @@ async function compile(code) {
     }
   }
 
-  if (messages.includes("main-return-type")) {
-    messages = "Use int main() instead of void main(), and write return 0; at the end.\n\n" + messages;
-  }
-
   postMessage({ type: "compiled", program: program, messages: messages, broken: broken });
 }
 

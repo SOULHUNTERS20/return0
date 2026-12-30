@@ -68,6 +68,7 @@ function startEditor() {
   byId("submit").onclick = () => work(editor.getValue(), checkAllTests);
 
   showSolution(); // they may have solved it on an earlier day
+  startReport(); // in report.js
 
   loadCompiler((percent) => showStatus("Loading the C compiler: " + percent + "% (slow only the first time)"))
     .then(() => {
@@ -95,16 +96,31 @@ async function work(code, nextStep) {
   const { program, messages } = await compileC(code);
   byId("messages").textContent = messages;
   byId("messages-area").hidden = messages === "";
+  showExplanations(explainMessages(messages, code), !program); // in explain-errors.js
 
   if (program) {
     await nextStep(program, code);
   } else {
-    showStatus("Your code has an error. Read the compiler messages.", "fail");
+    showStatus("Your code has an error. See below.", "fail");
   }
   // On a small screen, make sure the lowest of these that is showing can be seen.
   const lowest = [byId("login-offer"), byId("next"), byId("status")].find((element) => !element.hidden);
   lowest.scrollIntoView({ block: "nearest" });
   setButtons(true);
+}
+
+// Shows what the compiler messages mean, in simple words.
+function showExplanations(explanations, isError) {
+  byId("explain-title").textContent = isError ? "What went wrong" : "Worth checking";
+  byId("explain").textContent = "";
+  for (const { line, text } of explanations) {
+    const item = document.createElement("li");
+    const place = document.createElement("strong");
+    place.textContent = line ? "Line " + line + ": " : "";
+    item.append(place, text);
+    byId("explain").append(item);
+  }
+  byId("explain-area").hidden = explanations.length === 0;
 }
 
 async function runOnce(program) {
