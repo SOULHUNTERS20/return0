@@ -1,0 +1,46 @@
+# return0
+
+A free website for practising C. Pick a question, write code in the browser, and check it against tests. There is nothing to install.
+
+![A question page with a code editor and test results](screenshot.jpg)
+
+## How it works
+
+There is no server that runs code. Everything happens in the student's browser:
+
+1. The page downloads Clang, a real C compiler that has been built to run in browsers. This is about 23 MB the first time. After that the browser normally uses its saved copy.
+2. Clang turns the C code into WebAssembly, a kind of machine code that browsers can run.
+3. The program runs in a Web Worker, which is a background script. If it runs for more than 2 seconds, the page stops it.
+4. **Run** uses your own input. **Submit** runs every test and compares the output. Extra spaces at the end of a line and extra empty lines at the end are ignored.
+
+Code and solved questions are saved in the browser with `localStorage`.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `index.html`, `index.js` | Home page with the list of questions |
+| `question.html`, `question.js` | Question page with the editor, Run and Submit |
+| `questions.js` | All the questions and their tests |
+| `checker.js` | Decides whether the output is correct |
+| `c-runner.js` | Starts the two workers and handles the time limit |
+| `compiler-worker.js` | Compiles C code |
+| `runner-worker.js` | Runs one compiled program |
+| `storage.js` | Saves code and solved questions |
+| `style.css` | Colours and layout |
+
+## Run it on your computer
+
+You need Python. In this folder, run:
+
+```
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open http://localhost:8000
+
+## Made with
+
+- [YoWASP Clang](https://github.com/YoWASP/clang)
+- [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim)
+- [CodeMirror 5](https://codemirror.net/5/)

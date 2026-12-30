@@ -8,7 +8,8 @@ A free C practice site for first-year college students. They solve our own quest
 - The owner is a beginner. Keep the code simple: plain HTML, CSS and JavaScript, no framework, no build step.
 - Explain each file in simple words after writing it. He must be able to explain it himself.
 - Work one phase at a time. Stop and let him test before starting the next phase.
-- Make small git commits with clear messages.
+- Make small git commits with clear messages, and push each one to GitHub.
+- Correct answers for checking questions stay in `private/`, which is not uploaded to GitHub.
 - Write our own questions. Do not copy from textbooks or from other sites.
 - Never put secret keys in the code or on GitHub.
 
@@ -41,20 +42,20 @@ Not tested yet:
 - Phones (paused for now, computers only)
 - The page hosted on GitHub Pages (only tested on the local computer)
 
-Tested with `test.html` in the Claude desktop app's browser:
+Tested with a small test page (now replaced by `question.html`) in the Claude desktop app's browser:
 
 - Compiling and running both work in the browser, with input.
 - The compiler loads from the jsDelivr CDN, about 23 MB compressed. After a reload it came from the browser's cache.
 - Infinite loops are stopped after 2 seconds. Output is stopped at 10,000 bytes.
 - `main()` with no return type gives a compile error.
-- `void main()` still crashes, with the message "unreachable".
+- `void main()` used to crash. It now gives a compile error that says to use `int main()`.
 - `@runno/wasi` was not used, because its code hides crash reasons such as "divide by zero".
 
 JSCPP was also tested and rejected. It failed on `int main(void)`, `%lf`, `scanf("%c")`, `#define PI 3.14159` and `long long`.
 
 ## Phases
 
-### Phase 1: practice site, no login
+### Phase 1: practice site, no login (built, waiting for the owner to test)
 
 - List of 10 questions: input/output, arithmetic, if-else
 - Question page with a code editor, a Run button and a Submit button
