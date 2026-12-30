@@ -34,6 +34,7 @@ p { margin: 0 0 12px; }
 .list-page li a { flex: 1; padding: 10px 0; }
 .list-page li span { padding: 10px 0; }
 .count { font-weight: bold; }
+.footer { margin-top: 32px; font-size: 14px; }
 
 /* Question page: question on the left, code on the right */
 .question-page { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; padding: 24px; }

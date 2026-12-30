@@ -28,6 +28,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `c-runner.js` | Starts the two workers and handles the time limit |
 | `compiler-worker.js` | Compiles C code |
 | `runner-worker.js` | Runs one compiled program |
+| `privacy.html` | Tells students what is saved about them |
 | `storage.js` | Remembers code and solved questions |
 | `account.js` | Login, and saving solved questions to the account |
 | `config.js` | The address and public key of the Supabase project |
