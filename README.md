@@ -2,6 +2,8 @@
 
 A free website for practising C. Pick a question, write code in the browser, and check it against tests. There is nothing to install.
 
+**Try it: https://soulhunters20.github.io/return0/**
+
 ![A question page with a code editor and test results](screenshot.jpg)
 
 ## How it works

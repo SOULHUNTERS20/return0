@@ -40,12 +40,12 @@ Compile command used: `clang main.c -o a.wasm -lm -Wall`
 Not tested yet:
 
 - Phones (paused for now, computers only)
-- The page hosted on GitHub Pages (only tested on the local computer)
 
 Tested with a small test page (now replaced by `question.html`) in the Claude desktop app's browser:
 
 - Compiling and running both work in the browser, with input.
 - The compiler loads from the jsDelivr CDN, about 23 MB compressed. After a reload it came from the browser's cache.
+- The live site, https://soulhunters20.github.io/return0/, works the same as on the local computer.
 - Infinite loops are stopped after 2 seconds. Output is stopped at 10,000 bytes.
 - `main()` with no return type gives a compile error.
 - `void main()` used to crash. It now gives a compile error that says to use `int main()`.
