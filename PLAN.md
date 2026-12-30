@@ -19,7 +19,7 @@ A free C practice site for first-year college students. They solve our own quest
 | Website | HTML, CSS, JavaScript |
 | Code editor | CodeMirror |
 | C compiler | YoWASP Clang (`@yowasp/clang` on npm), runs in the browser |
-| Running the program | A browser WASI library, for example `@runno/wasi` (not tested yet) |
+| Running the program | `@bjorn3/browser_wasi_shim`, a browser WASI library |
 | Login and database | Supabase free plan |
 | Hosting | GitHub Pages |
 
@@ -38,10 +38,17 @@ Compile command used: `clang main.c -o a.wasm -lm -Wall`
 
 Not tested yet:
 
-- Running the compiled program in the browser (only compiling was tested there)
 - Phones
-- Loading the compiler from a CDN, or from GitHub Pages. Check file size limits first.
-- Older style C such as `main()` with no return type
+- The page hosted on GitHub Pages (only tested on the local computer)
+
+Tested with `test.html` in the Claude desktop app's browser:
+
+- Compiling and running both work in the browser, with input.
+- The compiler loads from the jsDelivr CDN, about 23 MB compressed. After a reload it came from the browser's cache.
+- Infinite loops are stopped after 2 seconds. Output is stopped at 10,000 bytes.
+- `main()` with no return type gives a compile error.
+- `void main()` still crashes, with the message "unreachable".
+- `@runno/wasi` was not used, because its code hides crash reasons such as "divide by zero".
 
 JSCPP was also tested and rejected. It failed on `int main(void)`, `%lf`, `scanf("%c")`, `#define PI 3.14159` and `long long`.
 
