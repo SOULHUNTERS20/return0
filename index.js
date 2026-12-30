@@ -3,7 +3,25 @@
 const list = document.getElementById("list");
 const note = document.getElementById("account-note");
 
+// Supabase keeps the login in this browser. If there is none, this is a visitor, so show
+// their version straight away. Then the page doesn't jump when the rest has loaded.
+// (Coming back from Google, the address has a ?code= and the login is saved a moment later.)
+const maybeLoggedIn =
+  new URLSearchParams(location.search).has("code") ||
+  Object.keys(localStorage).some((key) => key.endsWith("-auth-token"));
+if (db && !maybeLoggedIn) {
+  showLogin();
+  document.getElementById("demo").hidden = getGuestSolved().length > 0;
+}
+
 Promise.all([loadAccount(), loadQuestions()]).then(showList);
+
+function showLogin() {
+  const login = document.getElementById("hero-login");
+  login.onclick = logIn; // in account.js
+  login.hidden = false;
+  document.getElementById("perks").hidden = false;
+}
 
 function showList() {
   const questions = QUESTIONS.filter((question) => question.published !== false); // the admin also gets drafts
@@ -26,10 +44,7 @@ function showList() {
     note.textContent = accountProblem;
     note.className = "fail";
   } else if (db && !user) {
-    const login = document.getElementById("hero-login");
-    login.onclick = logIn; // in account.js
-    login.hidden = false;
-    document.getElementById("perks").hidden = false;
+    showLogin();
   }
 
   // If the account could not be loaded, we don't know the real progress, so don't show any.

@@ -14,6 +14,8 @@ Promise.all([loadAccount(), loadQuestions()]).then(start);
 function start() {
   if (!user) {
     byId("message").textContent = "Log in to see your profile.";
+    byId("login").hidden = !db;
+    byId("login").onclick = logIn; // in account.js
     return;
   }
   if (!profile || accountProblem) {

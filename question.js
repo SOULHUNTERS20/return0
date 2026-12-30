@@ -48,6 +48,26 @@ function showQuestion() {
   byId("example-input").textContent = question.tests[0].input;
   byId("example-output").textContent = question.tests[0].output;
   byId("input").value = question.tests[0].input;
+  byId("already").hidden = !getSolved().includes(id);
+  showPlace();
+}
+
+// Shows "Question 3 of 15" and the links to the questions before and after it.
+function showPlace() {
+  const published = QUESTIONS.filter((item) => item.published !== false);
+  const place = published.indexOf(question);
+  if (place === -1) return; // a draft, which only the admin can see
+
+  byId("place").textContent = "Question " + (place + 1) + " of " + published.length;
+  showNeighbour("previous", published[place - 1]);
+  showNeighbour("following", published[place + 1]);
+}
+
+function showNeighbour(name, other) {
+  if (!other) return; // the first question has none before it, and the last has none after it
+  byId(name).href = "question.html?id=" + other.id;
+  byId(name).title = other.title;
+  byId(name).hidden = false;
 }
 
 // Starts after we know who is logged in, so the right saved code is shown.
@@ -60,10 +80,19 @@ function startEditor() {
     matchBrackets: true,
     autoCloseBrackets: true,
     screenReaderLabel: "C code",
+    extraKeys: {
+      "Ctrl-Enter": () => byId("run").click(),
+      "Cmd-Enter": () => byId("run").click(),
+      // Tab writes a space in the editor, so people who don't use a mouse need another way out.
+      Esc: () => byId("input").focus(),
+    },
   });
   editor.on("change", () => saveCode(id, editor.getValue()));
 
   byId("run").onclick = () => work(editor.getValue(), runOnce);
+  byId("reset").onclick = function () {
+    if (confirm("Remove your code and start again?")) editor.setValue(START_CODE);
+  };
   byId("offer-login").onclick = logIn; // in account.js
   byId("submit").onclick = () => work(editor.getValue(), checkAllTests);
 
@@ -140,7 +169,7 @@ async function checkAllTests(program, code) {
     const test = question.tests[i];
     const result = await runTest(program, test);
     if (result.passed) passed++;
-    byId("results").append(makeResult(test, result));
+    byId("results").append(makeResult(i + 1, test, result, i + 1 - passed === 1));
   }
 
   if (passed === total) {
@@ -148,6 +177,7 @@ async function checkAllTests(program, code) {
     const saved = await markSolved(id, code);
     if (saved) {
       showStatus("Solved! All " + total + " tests passed.", "pass");
+      byId("already").hidden = false;
       showNext();
       showSolution();
       byId("login-offer").hidden = !db || Boolean(user); // only for people who are not logged in
@@ -202,22 +232,38 @@ function celebrate() {
   setTimeout(() => party.remove(), 3000);
 }
 
-// Builds one line of the results. A failed test also shows what went wrong.
-function makeResult(test, result) {
+// Builds one line of the results. A failed test can be opened to see what went wrong.
+// Only the first failed test starts open, so the list stays short.
+function makeResult(number, test, result, isFirstFailed) {
   const item = document.createElement("li");
-  const label = document.createElement("strong");
-  label.className = result.passed ? "pass" : "fail";
-  label.textContent = result.passed ? "✓ Passed" : "✗ Failed";
-  item.append(label);
-
-  if (!result.passed) {
-    const details = document.createElement("pre");
-    details.textContent =
-      "Input:\n" + test.input +
-      "\n\nExpected output:\n" + test.output +
-      "\n\nYour output:\n" + (result.output || "(nothing)") +
-      (result.problem ? "\n\n" + result.problem : "");
-    item.append(details);
+  if (result.passed) {
+    item.append("Test " + number + " ", makeElement("strong", "✓ Passed", "pass"));
+    return item;
   }
+
+  const summary = document.createElement("summary");
+  summary.append("Test " + number + " ", makeElement("strong", "✗ Failed", "fail"));
+
+  const compare = makeElement("div", "", "compare"); // the two outputs next to each other
+  compare.append(makeBox("Expected output", test.output), makeBox("Your output", result.output || "(nothing)"));
+
+  const details = document.createElement("details");
+  details.open = isFirstFailed;
+  details.append(summary, makeBox("Input", test.input), compare);
+  if (result.problem) details.append(makeElement("p", result.problem, "fail"));
+  item.append(details);
   return item;
+}
+
+function makeBox(title, text) {
+  const box = document.createElement("div");
+  box.append(makeElement("h3", title), makeElement("pre", text));
+  return box;
+}
+
+function makeElement(type, text, className = "") {
+  const element = document.createElement(type);
+  element.textContent = text;
+  element.className = className;
+  return element;
 }

@@ -5,16 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>return0</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/lib/codemirror.min.css">
-  <link rel="icon" href="favicon.svg?v=14">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="icon" href="favicon.svg?v=15">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
-  <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
+  <a class="skip" href="#content">Skip to the page</a>
+  <header>
+    <a class="logo" href="index.html" aria-label="return0 home">return<b>0</b></a>
+    <nav aria-label="Main">
+      <a href="index.html">All questions</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </nav>
+    <span id="account"></span>
+  </header>
   <p id="loading" class="list-page">Loading...</p>
-  <main class="question-page" hidden>
+  <main id="content" class="question-page" hidden>
     <section>
+      <nav id="question-nav" aria-label="Previous and next question">
+        <span id="place"></span>
+        <a id="previous" hidden>← Previous</a>
+        <a id="following" hidden>Next →</a>
+      </nav>
       <p id="topic"></p>
       <h1 id="title"></h1>
+      <p id="already" hidden>✓ You solved this one</p>
       <p id="text"></p>
       <h2>Input</h2>
       <p id="input-info"></p>
@@ -46,6 +61,7 @@
 
     <section class="workspace">
       <div id="editor"></div>
+      <p class="keys">Ctrl + Enter runs your code. Esc leaves the editor.</p>
 
       <label for="input">Your input (used by Run)</label>
       <textarea id="input" rows="2" spellcheck="false"></textarea>
@@ -53,6 +69,7 @@
       <div class="buttons">
         <button id="run" disabled>Run</button>
         <button id="submit" class="main-button" disabled>Submit</button>
+        <button id="reset" class="quiet-button">Start again</button>
       </div>
       <p id="status" role="status"></p>
       <a id="next" class="button main-button" hidden></a>
@@ -87,17 +104,17 @@
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/edit/matchbrackets.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/edit/closebrackets.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/addon/runmode/runmode.min.js"></script>
-  <script src="questions.js?v=14"></script>
+  <script src="questions.js?v=15"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-  <script src="config.js?v=14"></script>
-  <script src="account.js?v=14"></script>
-  <script src="storage.js?v=14"></script>
-  <script src="load-questions.js?v=14"></script>
-  <script src="c-runner.js?v=14"></script>
-  <script src="checker.js?v=14"></script>
-  <script src="explain-errors.js?v=14"></script>
-  <script src="report.js?v=14"></script>
-  <script src="question.js?v=14"></script>
-  <script src="visits.js?v=14"></script>
+  <script src="config.js?v=15"></script>
+  <script src="account.js?v=15"></script>
+  <script src="storage.js?v=15"></script>
+  <script src="load-questions.js?v=15"></script>
+  <script src="c-runner.js?v=15"></script>
+  <script src="checker.js?v=15"></script>
+  <script src="explain-errors.js?v=15"></script>
+  <script src="report.js?v=15"></script>
+  <script src="question.js?v=15"></script>
+  <script src="visits.js?v=15"></script>
 </body>
 </html>

@@ -11,6 +11,8 @@ loadAccount().then(start);
 async function start() {
   if (!user) {
     byId("message").textContent = "Log in to see who is on top this week, and to get your own place.";
+    byId("login").hidden = !db;
+    byId("login").onclick = logIn; // in account.js
     return;
   }
   if (await loadBoard()) {

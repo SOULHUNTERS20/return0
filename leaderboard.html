@@ -4,14 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leaderboard - return0</title>
-  <link rel="icon" href="favicon.svg?v=14">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="icon" href="favicon.svg?v=15">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
-  <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <span id="account"></span></header>
-  <main class="list-page wide">
+  <a class="skip" href="#content">Skip to the page</a>
+  <header>
+    <a class="logo" href="index.html" aria-label="return0 home">return<b>0</b></a>
+    <nav aria-label="Main">
+      <a href="index.html">All questions</a>
+      <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+    </nav>
+    <span id="account"></span>
+  </header>
+  <main id="content" class="list-page wide">
     <h1>Leaderboard</h1>
     <p id="message" role="status">Loading...</p>
+    <button id="login" class="main-button" hidden>Log in with Google</button>
 
     <div id="board" hidden>
       <p id="join" hidden>You are not on the leaderboard yet. <a href="profile.html">Choose a display name</a> to join.</p>
@@ -36,10 +46,10 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-  <script src="config.js?v=14"></script>
-  <script src="account.js?v=14"></script>
-  <script src="storage.js?v=14"></script>
-  <script src="leaderboard.js?v=14"></script>
-  <script src="visits.js?v=14"></script>
+  <script src="config.js?v=15"></script>
+  <script src="account.js?v=15"></script>
+  <script src="storage.js?v=15"></script>
+  <script src="leaderboard.js?v=15"></script>
+  <script src="visits.js?v=15"></script>
 </body>
 </html>
