@@ -39,6 +39,7 @@ async function start() {
   byId("admin-area").hidden = false;
 
   try {
+    await loadLatestQuestions();
     await loadAnswers();
     showAnswers();
     await loadCompiler((percent) => showMessage("Loading the C compiler: " + percent + "%"));
@@ -52,6 +53,11 @@ async function start() {
 function setButtons(on) {
   byId("check-new").disabled = !on;
   byId("check-all").disabled = !on;
+}
+
+// Never check with the backup questions. Their tests may be old, which would be unfair.
+async function loadLatestQuestions() {
+  if (!(await loadQuestions())) throw new Error("The questions could not be loaded.");
 }
 
 // Gets all answers, 500 at a time.
@@ -75,6 +81,7 @@ async function loadAnswers() {
 async function check(everything) {
   setButtons(false);
   try {
+    await loadLatestQuestions(); // the tests may have been edited
     await loadAnswers(); // there may be new ones since the page opened
     const waiting = answers.filter((answer) => everything || !answer.check_result);
 

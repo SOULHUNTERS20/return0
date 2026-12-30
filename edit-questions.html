@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit questions - return0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="index.html">return0</a> <a href="index.html">All questions</a> <a href="admin.html">Check answers</a> <span id="account"></span></header>
+  <main class="list-page">
+    <h1>Edit questions</h1>
+    <p id="message" role="status">Loading...</p>
+
+    <form id="form" class="edit-form" hidden>
+      <label for="choose">Choose what to edit</label>
+      <select id="choose"></select>
+
+      <label for="title">Title</label>
+      <input id="title" maxlength="60" required>
+      <label for="topic">Topic</label>
+      <input id="topic" maxlength="40" list="topics" required>
+      <datalist id="topics"></datalist>
+      <label for="text">Question</label>
+      <textarea id="text" rows="4" maxlength="3000" required></textarea>
+      <label for="input-info">What the input is</label>
+      <textarea id="input-info" rows="2" maxlength="1000" required></textarea>
+      <label for="output-info">What the output must be</label>
+      <textarea id="output-info" rows="2" maxlength="1000" required></textarea>
+
+      <h2>Tests</h2>
+      <p>The first test is shown as the example. Add unusual cases too, such as 0, 1 or negative numbers.</p>
+      <div id="tests"></div>
+      <button type="button" id="add-test">Add a test</button>
+
+      <h2>Your solution</h2>
+      <p>This checks that your tests are right. It is not saved and students never see it, so keep your own copy.</p>
+      <textarea id="solution" class="code" rows="12" spellcheck="false" aria-label="Your solution"></textarea>
+      <div class="buttons"><button type="button" id="check" disabled>Check my solution</button></div>
+      <p id="check-status" role="status"></p>
+      <pre id="check-details" hidden></pre>
+
+      <h2>Save</h2>
+      <label class="tick"><input type="checkbox" id="published"> Published (students can see it)</label>
+      <div class="buttons"><button id="save" class="main-button">Save</button></div>
+      <p id="save-status" role="status"></p>
+      <p><a id="open-question" hidden>Open this question</a></p>
+    </form>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="account.js"></script>
+  <script src="storage.js"></script>
+  <script src="load-questions.js"></script>
+  <script src="c-runner.js"></script>
+  <script src="checker.js"></script>
+  <script src="edit-questions.js"></script>
+</body>
+</html>
