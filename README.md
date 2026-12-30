@@ -33,6 +33,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `privacy.html` | Tells students what is saved about them |
 | `storage.js` | Remembers code and solved questions |
 | `account.js` | Login, and saving solved questions to the account |
+| `visits.js` | Counts visits with GoatCounter, without cookies |
 | `config.js` | The address and public key of the Supabase project |
 | `leaderboard.html`, `leaderboard.js` | The leaderboard |
 | `profile.html`, `profile.js` | Username, display name and solved questions |

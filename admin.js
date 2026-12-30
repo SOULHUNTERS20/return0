@@ -37,6 +37,7 @@ async function start() {
   byId("check-all").onclick = () => check(true);
   setButtons(false);
   byId("admin-area").hidden = false;
+  localStorage.setItem("return0-dont-count", "yes"); // visits.js stops counting this browser
   // These two work by themselves, so we don't wait for them.
   showStats(); // in admin-stats.js
   startNames(); // in admin-names.js
