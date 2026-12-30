@@ -61,3 +61,7 @@ Then open http://localhost:8000
 - [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim)
 - [Supabase](https://supabase.com/)
 - [CodeMirror 5](https://codemirror.net/5/)
+
+## After changing a file
+
+Browsers keep old copies of files for a while. The pages ask for files with a number, like `style.css?v=2`. After changing any `.js` or `.css` file, raise that number in every `.html` file and in `c-runner.js`, so nobody gets a mix of old and new files.
