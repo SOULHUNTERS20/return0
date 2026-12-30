@@ -38,7 +38,7 @@ Compile command used: `clang main.c -o a.wasm -lm -Wall`
 
 Not tested yet:
 
-- Phones
+- Phones (paused for now, computers only)
 - The page hosted on GitHub Pages (only tested on the local computer)
 
 Tested with `test.html` in the Claude desktop app's browser:
