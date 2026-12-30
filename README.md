@@ -34,7 +34,9 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `config.js` | The address and public key of the Supabase project |
 | `leaderboard.html`, `leaderboard.js` | Display names and the leaderboard |
 | `database.sql` | The database tables and security rules |
+| `admin.html`, `admin.js` | Admin page that runs saved answers again to catch fake scores |
 | `database-leaderboard.sql` | Rules for display names, and the function that counts scores |
+| `database-admin.sql` | Rules for the admin and for failed answers |
 | `server.py` | Runs the site on your own computer |
 | `style.css` | Colours and layout |
 
