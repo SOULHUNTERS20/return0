@@ -19,7 +19,9 @@ async function compile(code) {
   let program = null;
   try {
     const files = await runClang(
-      ["clang", "main.c", "-o", "a.wasm", "-lm", "-Wall"],
+      // The last option turns the "void main" warning into an error,
+      // because a program with void main() crashes in the browser.
+      ["clang", "main.c", "-o", "a.wasm", "-lm", "-Wall", "-Werror=main-return-type"],
       { "main.c": code },
       { stdout: saveMessages, stderr: saveMessages }
     );
@@ -27,6 +29,10 @@ async function compile(code) {
   } catch (error) {
     // Exit means the student's code has a mistake. Anything else is our problem.
     if (!(error instanceof Exit)) messages += "Compiler problem: " + error.message;
+  }
+
+  if (messages.includes("main-return-type")) {
+    messages = "Use int main() instead of void main(), and write return 0; at the end.\n\n" + messages;
   }
 
   postMessage({ type: "compiled", program: program, messages: messages });
