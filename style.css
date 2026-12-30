@@ -14,7 +14,7 @@
 body { margin: 0; color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
 a { color: var(--blue); }
 
-header { display: flex; align-items: center; gap: 24px; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 12px 24px; border-bottom: 1px solid var(--line); }
 .logo { color: var(--text); font: bold 20px monospace; text-decoration: none; }
 #account { display: flex; align-items: center; gap: 12px; margin-left: auto; font-size: 14px; }
 #account button { padding: 5px 12px; }
@@ -36,6 +36,13 @@ p { margin: 0 0 12px; }
 .count { font-weight: bold; }
 .footer { margin-top: 32px; font-size: 14px; }
 
+/* Leaderboard */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
+th:first-child, td:first-child { width: 70px; padding-left: 8px; }
+.me { background: var(--soft); font-weight: bold; }
+#name { width: 260px; padding: 9px; border: 1px solid var(--line); font: inherit; }
+
 /* Question page: question on the left, code on the right */
 .question-page { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; padding: 24px; }
 .question-page section { min-width: 0; }
@@ -51,7 +58,7 @@ pre { background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; }
 .CodeMirror { height: 380px; border: 1px solid var(--line); font: 15px/1.5 monospace; }
 label { display: block; margin: 16px 0 4px; }
 
-.buttons { display: flex; gap: 12px; margin: 12px 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
 button { padding: 9px 22px; border: 1px solid var(--blue); border-radius: 4px; background: white; color: var(--blue); font: inherit; cursor: pointer; }
 .main-button { background: var(--blue); color: white; }
 button:disabled { opacity: 0.5; cursor: default; }
