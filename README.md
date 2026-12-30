@@ -41,6 +41,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `database-leaderboard.sql` | Rules for display names, and the function that counts scores |
 | `database-admin.sql` | Rules for the admin and for failed answers |
 | `database-editor.sql` | Moves the questions and tests into the database, with rules for editing them |
+| `database-solutions.sql` | Model solutions, locked until a student solves the question |
 | `server.py` | Runs the site on your own computer |
 | `favicon.svg` | The small icon in the browser tab |
 | `style.css` | Colours and layout |
