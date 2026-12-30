@@ -1,0 +1,45 @@
+// This worker loads the C compiler (Clang) and turns C code into a WebAssembly program.
+// WebAssembly is a kind of machine code that browsers can run.
+
+import { runClang, Exit } from "https://cdn.jsdelivr.net/npm/@yowasp/clang@22.0.0-git20695-13/gen/bundle.js";
+
+function showProgress(event) {
+  const percent = Math.floor((event.doneLength / event.totalLength) * 100);
+  postMessage({ type: "progress", percent: percent });
+}
+
+async function compile(code) {
+  // The compiler sends its errors and warnings in small pieces. We join them here.
+  let messages = "";
+  const decoder = new TextDecoder();
+  function saveMessages(bytes) {
+    if (bytes) messages += decoder.decode(bytes, { stream: true });
+  }
+
+  let program = null;
+  try {
+    const files = await runClang(
+      ["clang", "main.c", "-o", "a.wasm", "-lm", "-Wall"],
+      { "main.c": code },
+      { stdout: saveMessages, stderr: saveMessages }
+    );
+    program = files["a.wasm"];
+  } catch (error) {
+    // Exit means the student's code has a mistake. Anything else is our problem.
+    if (!(error instanceof Exit)) messages += "Compiler problem: " + error.message;
+  }
+
+  postMessage({ type: "compiled", program: program, messages: messages });
+}
+
+onmessage = function (event) {
+  compile(event.data);
+};
+
+// Passing null means "only download the compiler, don't compile anything yet".
+try {
+  await runClang(null, {}, { fetchProgress: showProgress });
+  postMessage({ type: "ready" });
+} catch (error) {
+  postMessage({ type: "failed", error: error.message });
+}
