@@ -3,22 +3,22 @@
 const list = document.getElementById("list");
 const note = document.getElementById("account-note");
 
-loadAccount().then(showList);
+Promise.all([loadAccount(), loadQuestions()]).then(showList);
 
 function showList() {
   const solved = getSolved();
   const guestSolved = getGuestSolved();
-  let lastTopic = "";
-  let topicList;
+  const topicLists = {}; // one list for each topic, like { "Loops": <ul> }
+  const questions = QUESTIONS.filter((question) => question.published !== false); // the admin also gets drafts
+  list.textContent = "";
 
-  for (const question of QUESTIONS) {
-    // Start a new heading whenever the topic changes.
-    if (question.topic !== lastTopic) {
-      lastTopic = question.topic;
+  for (const question of questions) {
+    // Make a heading and a list the first time we see a topic.
+    if (!topicLists[question.topic]) {
       const heading = document.createElement("h2");
       heading.textContent = question.topic;
-      topicList = document.createElement("ul");
-      list.append(heading, topicList);
+      topicLists[question.topic] = document.createElement("ul");
+      list.append(heading, topicLists[question.topic]);
     }
 
     const link = document.createElement("a");
@@ -39,13 +39,13 @@ function showList() {
 
     const item = document.createElement("li");
     item.append(link, mark);
-    topicList.append(item);
+    topicLists[question.topic].append(item);
   }
 
   // If the account could not be loaded, we don't know the real count, so show nothing.
   const countKnown = !(user && accountProblem);
-  const solvedCount = QUESTIONS.filter((question) => solved.includes(question.id)).length;
-  document.getElementById("count").textContent = !countKnown ? "" : solvedCount + " of " + QUESTIONS.length + " solved";
+  const solvedCount = questions.filter((question) => solved.includes(question.id)).length;
+  document.getElementById("count").textContent = !countKnown ? "" : solvedCount + " of " + questions.length + " solved";
 
   if (accountProblem) {
     note.textContent = accountProblem;

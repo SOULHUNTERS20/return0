@@ -11,7 +11,7 @@ int main() {
 
 // The page address ends with ?id=canteen-bill, for example. Find that question.
 const id = new URLSearchParams(location.search).get("id");
-const question = QUESTIONS.find((item) => item.id === id);
+let question;
 
 function byId(name) {
   return document.getElementById(name);
@@ -22,12 +22,20 @@ function showStatus(text, className = "") {
   byId("status").className = className;
 }
 
-if (question) {
+Promise.all([loadAccount(), loadQuestions()]).then(start);
+
+function start([, fromDatabase]) {
+  question = QUESTIONS.find((item) => item.id === id);
+  if (!question) {
+    byId("loading").textContent = fromDatabase
+      ? "This question does not exist. Go back to All questions."
+      : "This question could not be loaded. Refresh the page to try again.";
+    return;
+  }
+  byId("loading").hidden = true;
+  document.querySelector("main").hidden = false;
   showQuestion();
-  loadAccount().then(startEditor);
-} else {
-  loadAccount();
-  document.querySelector("main").textContent = "This question does not exist. Go back to All questions.";
+  startEditor();
 }
 
 function showQuestion() {

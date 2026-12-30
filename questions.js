@@ -1,6 +1,6 @@
-// All the questions. To add one, copy a block, change every part,
-// and give it a new id. Add the id and title to database-questions.sql too. The first test is also shown as the example.
-// \n means "new line".
+// A backup copy of the first 15 questions, used only if the database can't be reached.
+// Add and edit questions on the "Edit questions" page, not here.
+// The first test is also shown as the example. \n means "new line".
 
 const QUESTIONS = [
   // ---------- Input and output ----------

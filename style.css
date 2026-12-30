@@ -9,7 +9,7 @@
 }
 
 * { box-sizing: border-box; }
-[hidden] { display: none; }
+[hidden] { display: none !important; }
 
 body { margin: 0; color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
 a { color: var(--blue); }
@@ -45,6 +45,13 @@ th:first-child, td:first-child { width: 70px; padding-left: 8px; }
 
 /* Admin page */
 summary { padding: 8px 0; cursor: pointer; }
+
+/* Page for editing questions */
+.edit-form input:not([type="checkbox"]), .edit-form select, .edit-form textarea { display: block; width: 100%; padding: 9px; border: 1px solid var(--line); background: white; font: inherit; }
+.edit-form .code { font: 14px/1.5 monospace; }
+.test-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+.test-row label { margin: 0; }
+.tick { margin: 0; }
 
 /* Question page: question on the left, code on the right */
 .question-page { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; padding: 24px; }
