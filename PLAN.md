@@ -78,7 +78,7 @@ JSCPP was also tested and rejected. It failed on `int main(void)`, `%lf`, `scanf
 - Work solved before logging in is not counted until the student presses Submit again.
 - When adding a question, add it to `questions.js` and to the `questions` table.
 
-### Phase 3: leaderboard (built, waiting for the owner to run the SQL and test)
+### Phase 3: leaderboard (built, tested by the owner on their computer)
 
 - Rank by questions solved this week, and by total
 - Streaks and a "most improved" list
