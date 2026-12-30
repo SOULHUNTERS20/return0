@@ -78,11 +78,15 @@ JSCPP was also tested and rejected. It failed on `int main(void)`, `%lf`, `scanf
 - Work solved before logging in is not counted until the student presses Submit again.
 - When adding a question, add it to `questions.js` and to the `questions` table.
 
-### Phase 3: leaderboard
+### Phase 3: leaderboard (built, waiting for the owner to run the SQL and test)
 
 - Rank by questions solved this week, and by total
 - Streaks and a "most improved" list
 - People choose a display name. Don't show their email.
+- Only people who chose a name are listed, and only logged-in students can see the list.
+- A streak counts weeks in a row, not days, because there are only about 5 new questions a week.
+- A week starts on Monday, in Indian time.
+- "Most improved" is this week compared with last week. Someone's first week doesn't count.
 
 ### Phase 4: catching fake scores
 
