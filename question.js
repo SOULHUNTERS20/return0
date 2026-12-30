@@ -24,7 +24,9 @@ function showStatus(text, className = "") {
 
 if (question) {
   showQuestion();
+  loadAccount().then(startEditor);
 } else {
+  loadAccount();
   document.querySelector("main").textContent = "This question does not exist. Go back to All questions.";
 }
 
@@ -37,7 +39,10 @@ function showQuestion() {
   byId("example-input").textContent = question.tests[0].input;
   byId("example-output").textContent = question.tests[0].output;
   byId("input").value = question.tests[0].input;
+}
 
+// Starts after we know who is logged in, so the right saved code is shown.
+function startEditor() {
   const editor = CodeMirror(byId("editor"), {
     value: getSavedCode(id) || START_CODE,
     mode: "text/x-csrc",
@@ -54,7 +59,7 @@ function showQuestion() {
 
   loadCompiler((percent) => showStatus("Loading the C compiler: " + percent + "% (slow only the first time)"))
     .then(() => {
-      showStatus("Ready.");
+      showStatus(accountProblem || "Ready.", accountProblem ? "fail" : "");
       setButtons(true);
     })
     .catch(() => showStatus("The compiler did not load. Check your internet and refresh the page.", "fail"));
@@ -78,7 +83,7 @@ async function work(code, nextStep) {
   byId("messages-area").hidden = messages === "";
 
   if (program) {
-    await nextStep(program);
+    await nextStep(program, code);
   } else {
     showStatus("Your code has an error. Read the compiler messages.", "fail");
   }
@@ -93,7 +98,7 @@ async function runOnce(program) {
   showStatus(result.problem || "Finished.", result.problem ? "fail" : "");
 }
 
-async function checkAllTests(program) {
+async function checkAllTests(program, code) {
   const total = question.tests.length;
   let passed = 0;
 
@@ -106,8 +111,13 @@ async function checkAllTests(program) {
   }
 
   if (passed === total) {
-    markSolved(id);
-    showStatus("Solved! All " + total + " tests passed.", "pass");
+    showStatus("All tests passed. Saving...");
+    const saved = await markSolved(id, code);
+    if (saved) {
+      showStatus("Solved! All " + total + " tests passed.", "pass");
+    } else {
+      showStatus("All tests passed, but it could not be saved to your account. Press Submit to try again.", "fail");
+    }
   } else {
     showStatus(passed + " of " + total + " tests passed.", "fail");
   }
