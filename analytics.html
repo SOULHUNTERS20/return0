@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics - return0</title>
+  <link rel="icon" href="favicon.svg?v=12">
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+  <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <a href="edit-questions.html">Edit questions</a> <span id="account"></span></header>
+  <main class="list-page wide">
+    <h1>Analytics</h1>
+    <p id="message" role="status">Loading...</p>
+
+    <div id="analytics" hidden>
+      <label for="period">Show</label>
+      <select id="period">
+        <option value="7">Last 7 days</option>
+        <option value="30">Last 30 days</option>
+        <option value="90">Last 90 days</option>
+      </select>
+      <ul id="numbers" class="numbers"></ul>
+      <p id="all-time"></p>
+
+      <div class="boards">
+        <section class="needs-visits">
+          <h2>Page visits</h2>
+          <p>One person who opens 3 pages counts as 3.</p>
+          <div id="visits-chart"></div>
+        </section>
+        <section>
+          <h2>Solved answers</h2>
+          <p>Only logged-in students are counted.</p>
+          <div id="solved-chart"></div>
+        </section>
+      </div>
+      <details>
+        <summary>See the numbers for each day</summary>
+        <table id="days"></table>
+      </details>
+
+      <h2>Questions</h2>
+      <p>If many people open a question but few solve it, it may be too hard or unclear. "Opened" also counts people who are not logged in, but "Solved" does not.</p>
+      <table id="questions"></table>
+
+      <div class="boards needs-visits">
+        <section>
+          <h2>Websites they came from</h2>
+          <ol id="websites" class="ranking"></ol>
+        </section>
+        <section>
+          <h2>Countries</h2>
+          <ol id="countries" class="ranking"></ol>
+        </section>
+        <section>
+          <h2>Browsers</h2>
+          <ol id="browsers" class="ranking"></ol>
+        </section>
+        <section>
+          <h2>Systems</h2>
+          <ol id="systems" class="ranking"></ol>
+        </section>
+      </div>
+
+      <details id="key-area">
+        <summary>GoatCounter key</summary>
+        <p>The key lets this page read your visit numbers. In <a href="https://soulhunter.goatcounter.com">GoatCounter</a>, click your email at the top, then API, and make a key that can only read statistics.</p>
+        <form id="key-form" class="name-form">
+          <label for="key">Key</label>
+          <div class="buttons">
+            <input id="key" type="password" autocomplete="off">
+            <button class="main-button">Save key</button>
+          </div>
+          <p>It is saved in your database, where only the admin can read it. Never share it.</p>
+          <p id="key-status" role="status"></p>
+        </form>
+      </details>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="config.js?v=12"></script>
+  <script src="questions.js?v=12"></script>
+  <script src="account.js?v=12"></script>
+  <script src="storage.js?v=12"></script>
+  <script src="load-questions.js?v=12"></script>
+  <script src="goatcounter.js?v=12"></script>
+  <script src="analytics.js?v=12"></script>
+</body>
+</html>

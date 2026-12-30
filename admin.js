@@ -38,9 +38,7 @@ async function start() {
   setButtons(false);
   byId("admin-area").hidden = false;
   localStorage.setItem("return0-dont-count", "yes"); // visits.js stops counting this browser
-  // These two work by themselves, so we don't wait for them.
-  showStats(); // in admin-stats.js
-  startNames(); // in admin-names.js
+  startNames(); // in admin-names.js. It works by itself, so we don't wait for it.
 
   try {
     await loadLatestQuestions();
@@ -149,7 +147,6 @@ function showAnswers() {
 
   showList("failed", answers.filter((answer) => answer.check_result === "failed"));
   showList("unknown", answers.filter((answer) => answer.unknown));
-  showQuestionStats(); // in admin-stats.js
 }
 
 // Each answer is one line that opens to show the code.

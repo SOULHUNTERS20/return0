@@ -40,7 +40,8 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `database.sql` | The database tables and security rules |
 | `admin.html`, `admin.js` | Admin page that runs saved answers again to catch fake scores |
 | `admin-names.js` | The part of the admin page that changes names |
-| `admin-stats.js` | The part of the admin page that shows statistics |
+| `analytics.html`, `analytics.js` | Page where the admin sees visits, solved answers and questions |
+| `goatcounter.js` | Reads the visit numbers from GoatCounter |
 | `database-questions.sql` | Adds the loop questions to the database |
 | `database-leaderboard.sql` | Rules for display names, and the function that counts scores |
 | `database-admin.sql` | Rules for the admin and for failed answers |
@@ -50,6 +51,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `database-name-changes.sql` | Display names can be changed only once a month |
 | `database-admin-names.sql` | Lets the admin change names |
 | `database-admin-stats.sql` | Counts people and answers for the admin |
+| `database-analytics.sql` | Numbers for the analytics page, and a safe place for the GoatCounter key |
 | `server.py` | Runs the site on your own computer |
 | `favicon.svg` | The small icon in the browser tab |
 | `style.css` | Colours and layout |

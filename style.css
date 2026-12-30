@@ -224,6 +224,19 @@ summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
 .tick { margin: 0; }
 .tick input { width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--ink); }
 
+/* ---------- Analytics ---------- */
+#all-time { margin-top: 16px; color: var(--quiet); }
+.chart-label { margin: 0 0 8px; font-weight: 600; }
+.boards .chart-label { color: var(--text); }
+.bars { display: flex; height: 180px; border-bottom: 1px solid var(--line); }
+.slot { display: flex; flex: 1; align-items: flex-end; justify-content: center; padding: 0 1px; } /* taller than the bar, so it is easy to point at */
+.bar { width: 100%; max-width: 24px; border-radius: 4px 4px 0 0; background: var(--ink); }
+.slot:hover { background: var(--soft); }
+.dates { display: flex; justify-content: space-between; margin-top: 6px; color: var(--quiet); font-size: 14px; }
+.ranking { margin: 8px 0 0; padding: 0; list-style: none; }
+.ranking li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 8px 0; overflow-wrap: anywhere; }
+.rank-bar { grid-column: 1 / -1; height: 6px; border-radius: 0 4px 4px 0; background: var(--ink); }
+
 /* ---------- For people who turned off animations on their computer ---------- */
 @media (prefers-reduced-motion: reduce) {
   .demo .line, .demo p { clip-path: none; opacity: 1; animation: none; }
