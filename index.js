@@ -26,6 +26,9 @@ function showList() {
     note.textContent = accountProblem;
     note.className = "fail";
   } else if (db && !user) {
+    const login = document.getElementById("hero-login");
+    login.onclick = logIn; // in account.js
+    login.hidden = false;
     note.textContent = "Log in to keep your solved questions on any computer. Without login, they stay only in this browser.";
   }
 
@@ -112,9 +115,17 @@ function showProgress(questions) {
 
   const next = questions.find((question) => question.state !== "solved");
   if (next) {
+    // Use the number, not the title: "Start with ID card" sounds like we want their ID card.
     const button = document.getElementById("next");
-    button.textContent = (started ? "Continue with " : "Start with ") + next.title;
+    button.textContent = (started ? "Continue to question " : "Start with question ") + next.number;
     button.href = "question.html?id=" + next.id;
     button.hidden = false;
+
+    // For visitors, logging in is the main button and this one is the second choice.
+    if (db && !user) {
+      button.textContent = started ? "Continue without login" : "Try without login";
+    } else {
+      button.classList.add("main-button");
+    }
   }
 }
