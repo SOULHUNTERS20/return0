@@ -17,19 +17,28 @@ async function saveGoatKey(key) {
 }
 
 // Asks GoatCounter for one kind of number, for example "total" or "browsers".
+// If it doesn't work, the error message says why, in words for the page.
 async function askGoatCounter(key, what, range) {
+  let answer;
   for (let attempt = 0; attempt < 5; attempt++) {
-    const answer = await fetch(GOATCOUNTER + what + "?" + new URLSearchParams(range), {
-      headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(10000), // give up after 10 seconds
-    });
+    try {
+      answer = await fetch(GOATCOUNTER + what + "?" + new URLSearchParams(range), {
+        headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(10000), // give up after 10 seconds
+      });
+    } catch (error) {
+      if (error.name === "TimeoutError") throw new Error("GoatCounter took too long to answer. Refresh the page to try again.");
+      throw new Error("Your browser could not reach GoatCounter. An ad blocker usually causes this. Turn it off for this site, then refresh.");
+    }
     if (answer.ok) return answer.json();
-    if (answer.status === 401 || answer.status === 403) throw new Error("wrong key");
     if (answer.status !== 429) break;
     // 429 means we asked too fast. It allows 4 questions a second, so wait a little.
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
-  throw new Error("no answer");
+  if (answer.status === 401 || answer.status === 403) {
+    throw new Error("GoatCounter did not accept the key. Save a new one at the bottom of this page.");
+  }
+  throw new Error("GoatCounter answered with error " + answer.status + ' for "' + what + '". Refresh the page to try again.');
 }
 
 // Gets everything the page shows, one after the other. firstDay is like "2026-12-24".

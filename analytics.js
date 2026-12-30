@@ -85,9 +85,7 @@ async function load() {
     try {
       visits = await loadVisits(goatKey, perDay[0].day); // in goatcounter.js
     } catch (error) {
-      problem = error.message === "wrong key"
-        ? "GoatCounter did not accept the key. Save a new one at the bottom of this page."
-        : "GoatCounter did not answer, so visits are missing. Refresh the page to try again.";
+      problem = error.message;
     }
   }
   if (thisLoad !== latestLoad) return;
