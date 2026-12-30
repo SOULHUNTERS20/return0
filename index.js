@@ -29,7 +29,7 @@ function showList() {
     const login = document.getElementById("hero-login");
     login.onclick = logIn; // in account.js
     login.hidden = false;
-    note.textContent = "Log in to keep your solved questions on any computer. Without login, they stay only in this browser.";
+    document.getElementById("perks").hidden = false;
   }
 
   // If the account could not be loaded, we don't know the real progress, so don't show any.

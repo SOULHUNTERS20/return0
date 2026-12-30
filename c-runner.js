@@ -11,7 +11,7 @@ const COMPILE_LIMIT = 20000; // milliseconds compiling may take. It normally tak
 let compiler; // one compiler is kept while the page is open, because it is slow to load
 
 function loadCompiler(showPercent) {
-  compiler = new Worker("compiler-worker.js?v=3", { type: "module" });
+  compiler = new Worker("compiler-worker.js?v=4", { type: "module" });
 
   return new Promise(function (resolve, reject) {
     compiler.onmessage = function (event) {
@@ -52,7 +52,7 @@ function compileC(code) {
 function runC(program, input) {
   return new Promise(function (resolve) {
     // Every run gets a new worker. If the program never ends, we throw the worker away.
-    const runner = new Worker("runner-worker.js?v=3", { type: "module" });
+    const runner = new Worker("runner-worker.js?v=4", { type: "module" });
     let output = "";
     let timer;
 

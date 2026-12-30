@@ -64,6 +64,7 @@ function startEditor() {
   editor.on("change", () => saveCode(id, editor.getValue()));
 
   byId("run").onclick = () => work(editor.getValue(), runOnce);
+  byId("offer-login").onclick = logIn; // in account.js
   byId("submit").onclick = () => work(editor.getValue(), checkAllTests);
 
   loadCompiler((percent) => showStatus("Loading the C compiler: " + percent + "% (slow only the first time)"))
@@ -86,6 +87,7 @@ async function work(code, nextStep) {
   byId("results").textContent = "";
   byId("output-area").hidden = true;
   byId("next").hidden = true;
+  byId("login-offer").hidden = true;
   showStatus("Compiling...");
 
   const { program, messages } = await compileC(code);
@@ -97,8 +99,9 @@ async function work(code, nextStep) {
   } else {
     showStatus("Your code has an error. Read the compiler messages.", "fail");
   }
-  // On a small screen, make sure the result (and the Next button, if there is one) is seen.
-  (byId("next").hidden ? byId("status") : byId("next")).scrollIntoView({ block: "nearest" });
+  // On a small screen, make sure the lowest of these that is showing can be seen.
+  const lowest = [byId("login-offer"), byId("next"), byId("status")].find((element) => !element.hidden);
+  lowest.scrollIntoView({ block: "nearest" });
   setButtons(true);
 }
 
@@ -128,6 +131,7 @@ async function checkAllTests(program, code) {
     if (saved) {
       showStatus("Solved! All " + total + " tests passed.", "pass");
       showNext();
+      byId("login-offer").hidden = !db || Boolean(user); // only for people who are not logged in
       celebrate();
     } else {
       showStatus("All tests passed, but it could not be saved to your account. Press Submit to try again.", "fail");

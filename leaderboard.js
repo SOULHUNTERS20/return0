@@ -10,7 +10,7 @@ loadAccount().then(start);
 
 async function start() {
   if (!user) {
-    byId("message").textContent = "Log in to see the leaderboard.";
+    byId("message").textContent = "Log in to see who is on top this week, and to get your own place.";
     return;
   }
   byId("name-form").onsubmit = function (event) {
