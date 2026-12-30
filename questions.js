@@ -1,5 +1,5 @@
 // All the questions. To add one, copy a block, change every part,
-// and give it a new id. The first test is also shown as the example.
+// and give it a new id. Add the id and title to database-questions.sql too. The first test is also shown as the example.
 // \n means "new line".
 
 const QUESTIONS = [
@@ -153,6 +153,80 @@ const QUESTIONS = [
       { input: "100", output: "300" },
       { input: "300", output: "1300" },
       { input: "350", output: "1700" },
+    ],
+  },
+  // ---------- Loops ----------
+  {
+    id: "lift-ride",
+    title: "Lift ride",
+    topic: "Loops",
+    text: "A lift goes down to floor 1 and shows the number of every floor on the way. Read the floor it starts from and print all the numbers it shows, including the first floor and the last.",
+    input: "One whole number: the starting floor (at least 1).",
+    output: "Each floor number on its own line, from the starting floor down to 1.",
+    tests: [
+      { input: "4", output: "4\n3\n2\n1" },
+      { input: "1", output: "1" },
+      { input: "2", output: "2\n1" },
+      { input: "11", output: "11\n10\n9\n8\n7\n6\n5\n4\n3\n2\n1" },
+    ],
+  },
+  {
+    id: "trip-money",
+    title: "Trip money",
+    topic: "Loops",
+    text: "A class is collecting money for a trip. Read how many students have paid, then the amount each one gave, and print the total.",
+    input: "First a whole number: how many students paid (it can be 0). Then that many amounts, separated by spaces.",
+    output: "The total in rupees, as a number only.",
+    tests: [
+      { input: "3\n200 150 300", output: "650" },
+      { input: "1\n500", output: "500" },
+      { input: "0", output: "0" },
+      { input: "5\n100 100 100 100 100", output: "500" },
+      { input: "4\n0 250 0 75", output: "325" },
+    ],
+  },
+  {
+    id: "finish-novel",
+    title: "Finish the novel",
+    topic: "Loops",
+    text: "Someone reads a novel a little faster every day: each day they read 2 pages more than the day before. Read the number of pages in the novel and the pages read on the first day. Print how many days it takes to finish.",
+    input: "Two whole numbers, both at least 1: pages in the novel, then pages read on day 1.",
+    output: "The number of days.",
+    tests: [
+      { input: "30 5", output: "4" },
+      { input: "12 5", output: "2" },
+      { input: "13 5", output: "3" },
+      { input: "8 20", output: "1" },
+      { input: "100 1", output: "10" },
+    ],
+  },
+  {
+    id: "lucky-digit",
+    title: "Lucky digit",
+    topic: "Loops",
+    text: "A bus ticket is worth keeping if your lucky digit is on it many times. Read the ticket number and the lucky digit, and print how many times the digit appears in the number.",
+    input: "Two whole numbers: the ticket number (1 to 999999999), then a digit from 0 to 9.",
+    output: "How many times the digit appears.",
+    tests: [
+      { input: "72707 7", output: "3" },
+      { input: "456 9", output: "0" },
+      { input: "1000 0", output: "3" },
+      { input: "5 5", output: "1" },
+      { input: "999999999 9", output: "9" },
+    ],
+  },
+  {
+    id: "seat-chart",
+    title: "Seat chart",
+    topic: "Loops",
+    text: "A hall needs a chart of its seat numbers. Seats are numbered from 1, and the counting carries on from one row to the next. Read the number of rows and the number of seats in each row, and print the chart.",
+    input: "Two whole numbers, both at least 1: rows, then seats in each row.",
+    output: "One line for each row, with a space between the seat numbers.",
+    tests: [
+      { input: "2 3", output: "1 2 3\n4 5 6" },
+      { input: "1 5", output: "1 2 3 4 5" },
+      { input: "4 1", output: "1\n2\n3\n4" },
+      { input: "3 4", output: "1 2 3 4\n5 6 7 8\n9 10 11 12" },
     ],
   },
 ];
