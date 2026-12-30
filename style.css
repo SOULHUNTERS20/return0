@@ -209,9 +209,9 @@ td:nth-child(2) { font-weight: 600; }
 .name-form .pass { color: var(--green); }
 .name-form .fail { color: var(--red); }
 #heading { overflow-wrap: anywhere; }
-#scores, #solved { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
-#scores li { padding: 14px 22px; border-radius: 12px; background: var(--yellow); font-weight: 600; }
-#scores strong { font: 800 28px var(--heading); }
+.numbers, #solved { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.numbers li { padding: 14px 22px; border-radius: 12px; background: var(--yellow); font-weight: 600; }
+.numbers strong { font: 800 28px var(--heading); }
 #solved a { display: block; padding: 10px 18px; border-radius: 10px; background: var(--soft); font-weight: 600; text-decoration: none; }
 #solved a:hover { background: var(--yellow); }
 

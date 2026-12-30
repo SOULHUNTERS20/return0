@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin - return0</title>
-  <link rel="icon" href="favicon.svg?v=9">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="icon" href="favicon.svg?v=10">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <a href="edit-questions.html">Edit questions</a> <span id="account"></span></header>
@@ -14,6 +14,15 @@
     <p id="message" role="status">Loading...</p>
 
     <div id="admin-area" hidden>
+      <h2>Statistics</h2>
+      <p>Only logged-in students are counted. The site doesn't save anything about other visitors.</p>
+      <p id="stats-status" role="status"></p>
+      <ul id="stats" class="numbers"></ul>
+      <details>
+        <summary>How many people solved each question</summary>
+        <table id="question-stats"></table>
+      </details>
+
       <h2>Check saved answers</h2>
       <p>This runs saved code again with the same compiler and tests. Answers that fail lose their point. You can close the page at any time, because each result is saved straight away.</p>
       <div class="buttons">
@@ -50,14 +59,15 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-  <script src="config.js?v=9"></script>
-  <script src="account.js?v=9"></script>
-  <script src="storage.js?v=9"></script>
-  <script src="load-questions.js?v=9"></script>
-  <script src="questions.js?v=9"></script>
-  <script src="c-runner.js?v=9"></script>
-  <script src="checker.js?v=9"></script>
-  <script src="admin-names.js?v=9"></script>
-  <script src="admin.js?v=9"></script>
+  <script src="config.js?v=10"></script>
+  <script src="account.js?v=10"></script>
+  <script src="storage.js?v=10"></script>
+  <script src="load-questions.js?v=10"></script>
+  <script src="questions.js?v=10"></script>
+  <script src="c-runner.js?v=10"></script>
+  <script src="checker.js?v=10"></script>
+  <script src="admin-stats.js?v=10"></script>
+  <script src="admin-names.js?v=10"></script>
+  <script src="admin.js?v=10"></script>
 </body>
 </html>
