@@ -4,15 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>return0 - practice C</title>
+  <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a class="logo" href="index.html">return0</a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
-  <main class="list-page">
-    <h1>Practice C in your browser</h1>
-    <p>Pick a question, write the code, and check it. Nothing to install.</p>
-    <p id="count" class="count"></p>
-    <p id="account-note"></p>
+  <header><a class="logo" href="index.html">return<b>0</b></a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
+  <main>
+    <div class="hero">
+      <div class="hero-inside">
+        <div>
+          <h1>Practice C in your browser</h1>
+          <p>Pick a question, write the code, and check it. Nothing to install.</p>
+          <a id="next" class="button main-button" hidden></a>
+          <p id="account-note"></p>
+        </div>
+        <div>
+          <p id="count" class="count"></p>
+          <div id="progress"></div>
+        </div>
+      </div>
+    </div>
     <div id="list">Loading...</div>
     <p class="footer"><a href="privacy.html">Privacy policy</a></p>
   </main>

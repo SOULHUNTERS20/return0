@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leaderboard - return0</title>
+  <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a class="logo" href="index.html">return0</a> <a href="index.html">All questions</a> <span id="account"></span></header>
-  <main class="list-page">
+  <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <span id="account"></span></header>
+  <main class="list-page wide">
     <h1>Leaderboard</h1>
     <p id="message" role="status">Loading...</p>
 
@@ -24,17 +25,23 @@
         <p id="name-status" role="status"></p>
       </form>
 
-      <h2>This week</h2>
-      <p>Questions solved since Monday.</p>
-      <div id="week"></div>
-
-      <h2>Most improved</h2>
-      <p>Who solved more this week than last week.</p>
-      <div id="improved"></div>
-
-      <h2>All time</h2>
-      <p>A streak is how many weeks in a row someone has solved a new question.</p>
-      <div id="total"></div>
+      <div class="boards">
+        <section>
+          <h2>This week</h2>
+          <p>Questions solved since Monday.</p>
+          <div id="week"></div>
+        </section>
+        <section>
+          <h2>All time</h2>
+          <p>A streak counts weeks in a row with a new question solved.</p>
+          <div id="total"></div>
+        </section>
+        <section>
+          <h2>Most improved</h2>
+          <p>Who solved more this week than last week.</p>
+          <div id="improved"></div>
+        </section>
+      </div>
     </div>
   </main>
 

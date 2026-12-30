@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>return0</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.20/lib/codemirror.min.css">
+  <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a class="logo" href="index.html">return0</a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
+  <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
   <p id="loading" class="list-page">Loading...</p>
   <main class="question-page" hidden>
     <section>
+      <p id="topic"></p>
       <h1 id="title"></h1>
       <p id="text"></p>
       <h2>Input</h2>
@@ -23,14 +25,14 @@
       <pre id="example-input"></pre>
       <h3>Output</h3>
       <pre id="example-output"></pre>
-      <p>Print only what is asked. Extra text such as "Enter a number" will fail the tests.</p>
+      <p class="hint">Print only what is asked. Extra text such as "Enter a number" will fail the tests.</p>
     </section>
 
-    <section>
+    <section class="workspace">
       <div id="editor"></div>
 
       <label for="input">Your input (used by Run)</label>
-      <textarea id="input" rows="3" spellcheck="false"></textarea>
+      <textarea id="input" rows="2" spellcheck="false"></textarea>
 
       <div class="buttons">
         <button id="run" disabled>Run</button>

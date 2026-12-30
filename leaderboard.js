@@ -127,7 +127,8 @@ function showTable(id, everyone, scoreName, headings, getColumns) {
 
     const name = person.display_name + (person.is_me ? " (you)" : "");
     const row = addRow(table, "td", [rank, name, ...getColumns(person)]);
-    if (person.is_me) row.className = "me";
+    if (rank === 1) row.classList.add("first");
+    if (person.is_me) row.classList.add("me");
   });
   area.append(table);
 }

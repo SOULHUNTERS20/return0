@@ -6,51 +6,110 @@ const note = document.getElementById("account-note");
 Promise.all([loadAccount(), loadQuestions()]).then(showList);
 
 function showList() {
-  const solved = getSolved();
-  const guestSolved = getGuestSolved();
-  const topicLists = {}; // one list for each topic, like { "Loops": <ul> }
   const questions = QUESTIONS.filter((question) => question.published !== false); // the admin also gets drafts
+  const solved = getSolved();
+  const topics = {}; // the questions of each topic, like { "Loops": [question, question] }
+
+  questions.forEach(function (question, index) {
+    question.number = index + 1;
+    question.state = getState(question.id, solved);
+    if (!topics[question.topic]) topics[question.topic] = [];
+    topics[question.topic].push(question);
+  });
+
   list.textContent = "";
-
-  for (const question of questions) {
-    // Make a heading and a list the first time we see a topic.
-    if (!topicLists[question.topic]) {
-      const heading = document.createElement("h2");
-      heading.textContent = question.topic;
-      topicLists[question.topic] = document.createElement("ul");
-      list.append(heading, topicLists[question.topic]);
-    }
-
-    const link = document.createElement("a");
-    link.href = "question.html?id=" + question.id;
-    link.textContent = question.title;
-
-    const mark = document.createElement("span");
-    if (solved.includes(question.id)) {
-      mark.className = "pass";
-      mark.textContent = "✓ Solved";
-    } else if (failedAnswers[question.id]) {
-      mark.className = "fail";
-      mark.textContent = "Failed a recheck. Submit again.";
-    } else if (user && guestSolved.includes(question.id)) {
-      // Solved in this browser before logging in, so the account doesn't have it.
-      mark.textContent = "Submit again to save";
-    }
-
-    const item = document.createElement("li");
-    item.append(link, mark);
-    topicLists[question.topic].append(item);
+  for (const topic in topics) {
+    list.append(makeTopic(topic, topics[topic]));
   }
-
-  // If the account could not be loaded, we don't know the real count, so show nothing.
-  const countKnown = !(user && accountProblem);
-  const solvedCount = questions.filter((question) => solved.includes(question.id)).length;
-  document.getElementById("count").textContent = !countKnown ? "" : solvedCount + " of " + questions.length + " solved";
 
   if (accountProblem) {
     note.textContent = accountProblem;
     note.className = "fail";
   } else if (db && !user) {
     note.textContent = "Log in to keep your solved questions on any computer. Without login, they stay only in this browser.";
+  }
+
+  // If the account could not be loaded, we don't know the real progress, so don't show any.
+  if (user && accountProblem) return;
+  showProgress(questions);
+}
+
+// Gives back "solved", "failed" (failed a recheck), "unsaved" or "new".
+function getState(id, solved) {
+  if (solved.includes(id)) return "solved";
+  if (failedAnswers[id]) return "failed";
+  // Solved in this browser before logging in, so the account doesn't have it.
+  if (user && getGuestSolved().includes(id)) return "unsaved";
+  return "new";
+}
+
+const MARKS = {
+  solved: "✓ Solved",
+  failed: "Failed a recheck. Submit again.",
+  unsaved: "Submit again to save",
+  new: "",
+};
+
+function countSolved(questions) {
+  return questions.filter((question) => question.state === "solved").length + " of " + questions.length + " solved";
+}
+
+function makeElement(type, text, className = "") {
+  const element = document.createElement(type);
+  element.textContent = text;
+  element.className = className;
+  return element;
+}
+
+function makeLink(question, text) {
+  const link = makeElement("a", text);
+  link.href = "question.html?id=" + question.id;
+  return link;
+}
+
+// One topic: its name on the left, its questions on the right.
+function makeTopic(name, questions) {
+  const about = document.createElement("div");
+  about.append(makeElement("h2", name));
+  if (!(user && accountProblem)) about.append(makeElement("p", countSolved(questions)));
+
+  const items = document.createElement("ul");
+  for (const question of questions) {
+    const markColour = { solved: "pass", failed: "fail" }[question.state] || "";
+    const item = document.createElement("li");
+    item.append(
+      makeElement("span", question.number, "number"),
+      makeLink(question, question.title),
+      makeElement("span", MARKS[question.state], "mark " + markColour)
+    );
+    items.append(item);
+  }
+
+  const section = makeElement("section", "", "topic");
+  section.append(about, items);
+  return section;
+}
+
+// The top of the page: a square for each question, and a button to the next one.
+function showProgress(questions) {
+  document.getElementById("count").textContent = countSolved(questions);
+
+  const progress = document.getElementById("progress");
+  if (questions.length > 30) progress.className = "many"; // smaller squares
+  for (const question of questions) {
+    const square = makeLink(question, question.number);
+    square.className = question.state;
+    square.title = question.title;
+    square.setAttribute("aria-label", question.title + (question.state === "solved" ? ", solved" : ""));
+    progress.append(square);
+  }
+
+  const next = questions.find((question) => question.state !== "solved");
+  if (next) {
+    const button = document.getElementById("next");
+    const started = questions.some((question) => question.state === "solved");
+    button.textContent = (started ? "Continue with " : "Start with ") + next.title;
+    button.href = "question.html?id=" + next.id;
+    button.hidden = false;
   }
 }

@@ -40,6 +40,7 @@ function start([, fromDatabase]) {
 
 function showQuestion() {
   document.title = question.title + " - return0";
+  byId("topic").textContent = question.topic;
   byId("title").textContent = question.title;
   byId("text").textContent = question.text;
   byId("input-info").textContent = question.input;
@@ -95,6 +96,7 @@ async function work(code, nextStep) {
   } else {
     showStatus("Your code has an error. Read the compiler messages.", "fail");
   }
+  byId("status").scrollIntoView({ block: "nearest" }); // on a small screen, make sure the result is seen
   setButtons(true);
 }
 
