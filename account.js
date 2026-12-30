@@ -37,11 +37,13 @@ async function loadAccount() {
   });
 }
 
+const PROFILE_COLUMNS = "username, display_name, last_display_name, name_locked_until";
+
 async function loadProfile() {
   // Here too, the database rules only give us our own row.
   const { data } = await db
     .from("profiles")
-    .select("username, display_name")
+    .select(PROFILE_COLUMNS)
     .eq("id", user.id)
     .abortSignal(AbortSignal.timeout(10000))
     .single();

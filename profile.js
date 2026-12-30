@@ -43,13 +43,28 @@ function showProfile() {
   if (!profile.username) return;
 
   byId("heading").textContent = fullName(profile);
-  byId("name").value = profile.display_name || "";
-  byId("leave").hidden = !profile.display_name; // only useful if they are on the leaderboard
+  showNameForm();
   showSolved();
   showScores();
 }
 
 // ---------- Names ----------
+
+function showNameForm() {
+  const lockedUntil = new Date(profile.name_locked_until || 0);
+  const locked = lockedUntil > new Date();
+
+  byId("name").value = profile.display_name || profile.last_display_name || "";
+  byId("name").readOnly = locked;
+  // Someone who left the leaderboard may still come back with their last name.
+  byId("save-name").disabled = locked && Boolean(profile.display_name);
+  byId("leave").hidden = !profile.display_name; // only useful if they are on the leaderboard
+
+  const date = lockedUntil.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  byId("name-limit").textContent = locked
+    ? "You can change it again on " + date + "."
+    : "You can change it once a month.";
+}
 
 async function saveUsername(username) {
   if (!/^[a-z0-9_]{3,20}$/.test(username)) {
@@ -74,17 +89,31 @@ async function saveUsername(username) {
 
 // A name of null takes the person off the leaderboard.
 async function saveName(name) {
-  const { error } = await db.from("profiles").update({ display_name: name }).eq("id", user.id);
+  show("name-status", "", ""); // clear the old message
+  const last = profile.last_display_name;
+  if (name && last && name !== last) {
+    if (!confirm('Change your display name to "' + name + '"? You can\'t change it again for a month.')) return;
+  }
+
+  // The database gives back the changed profile, with the new date.
+  const { data, error } = await db
+    .from("profiles")
+    .update({ display_name: name })
+    .eq("id", user.id)
+    .select(PROFILE_COLUMNS)
+    .single();
 
   // The database checks the name. These codes say which rule was broken.
   if (error && error.code === "23505") {
     show("name-status", "Someone already uses this name. Try another one.", "fail");
   } else if (error && error.code === "23514") {
     show("name-status", "Use 3 to 20 letters, numbers, single spaces or _.", "fail");
+  } else if (error && error.code === "P0001") {
+    show("name-status", "You already changed your name this month. Refresh the page to see when you can change it again.", "fail");
   } else if (error) {
     show("name-status", "The name could not be saved. Please try again.", "fail");
   } else {
-    profile.display_name = name;
+    profile = data;
     showProfile();
     if (name) show("name-status", "Saved.", "pass");
     else show("name-status", "You are off the leaderboard. Your solved questions are safe.", "pass");

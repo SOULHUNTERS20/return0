@@ -44,6 +44,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `database-editor.sql` | Moves the questions and tests into the database, with rules for editing them |
 | `database-solutions.sql` | Model solutions, locked until a student solves the question |
 | `database-usernames.sql` | Usernames that can be chosen only once |
+| `database-name-changes.sql` | Display names can be changed only once a month |
 | `server.py` | Runs the site on your own computer |
 | `favicon.svg` | The small icon in the browser tab |
 | `style.css` | Colours and layout |

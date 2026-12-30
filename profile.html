@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your profile - return0</title>
-  <link rel="icon" href="favicon.svg?v=6">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="favicon.svg?v=7">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header><a class="logo" href="index.html">return<b>0</b></a> <a href="index.html">All questions</a> <a href="leaderboard.html">Leaderboard</a> <span id="account"></span></header>
@@ -30,10 +30,11 @@
         <label for="name">Your display name</label>
         <div class="buttons">
           <input id="name" autocomplete="off" maxlength="20">
-          <button class="main-button">Save name</button>
+          <button id="save-name" class="main-button">Save name</button>
           <button id="leave" type="button" hidden>Leave the leaderboard</button>
         </div>
-        <p>This puts you on the leaderboard, and you can change it at any time. Other logged-in students will see it with your username and scores, never your email or code. Use 3 to 20 letters, numbers, spaces or _.</p>
+        <p id="name-limit"></p>
+        <p>This puts you on the leaderboard. Other logged-in students will see it with your username and scores, never your email or code. Use 3 to 20 letters, numbers, spaces or _.</p>
         <p id="name-status" role="status"></p>
       </form>
 
@@ -43,11 +44,11 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
-  <script src="config.js?v=6"></script>
-  <script src="questions.js?v=6"></script>
-  <script src="account.js?v=6"></script>
-  <script src="storage.js?v=6"></script>
-  <script src="load-questions.js?v=6"></script>
-  <script src="profile.js?v=6"></script>
+  <script src="config.js?v=7"></script>
+  <script src="questions.js?v=7"></script>
+  <script src="account.js?v=7"></script>
+  <script src="storage.js?v=7"></script>
+  <script src="load-questions.js?v=7"></script>
+  <script src="profile.js?v=7"></script>
 </body>
 </html>

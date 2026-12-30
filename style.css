@@ -203,6 +203,7 @@ td:nth-child(2) { font-weight: 600; }
 /* ---------- Profile ---------- */
 .name-form { margin-top: 24px; padding: 8px 28px 16px; border-radius: 16px; background: var(--soft); }
 .name-form input { width: 280px; }
+.name-form input:read-only { background: var(--soft); color: var(--quiet); }
 .name-form strong { color: var(--text); }
 .name-form [role="status"] { font-weight: 600; }
 .name-form .pass { color: var(--green); }
