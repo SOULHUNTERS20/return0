@@ -44,7 +44,7 @@ header a:not(.logo):hover { text-decoration: underline; text-decoration-color: v
 .logo b { margin-left: 3px; padding: 1px 6px; border-radius: 6px; background: var(--yellow); }
 #account { display: flex; align-items: center; gap: 14px; margin-left: auto; color: var(--quiet); font-size: 15px; }
 #account a { color: var(--text); overflow-wrap: anywhere; }
-#account button { padding: 7px 16px; }
+#account button, #account .button { padding: 7px 16px; }
 
 /* ---------- Buttons and boxes to type in ---------- */
 button, .button { display: inline-block; padding: 11px 24px; border: 2px solid var(--text); border-radius: 10px; background: transparent; color: var(--text); font: 700 16px var(--body); text-decoration: none; cursor: pointer; }

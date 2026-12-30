@@ -5,6 +5,7 @@ let user = null;         // the person who is logged in, or null
 let savedAnswers = {};   // their solved questions, like { "id-card": "#include..." }
 let failedAnswers = {};  // answers that failed the admin's recheck, in the same form
 let profile = null;      // their names, like { username: "asha_1", display_name: "Asha" }
+let showAdminButton = false; // true only for the admin
 let accountProblem = ""; // a message for the student if something went wrong
 
 // "db" is our connection to Supabase. It is null if login is not set up yet.
@@ -25,7 +26,7 @@ async function loadAccount() {
   const { data } = await db.auth.getSession();
   if (data.session) {
     user = data.session.user;
-    await Promise.all([loadSavedAnswers(), loadProfile()]);
+    await Promise.all([loadSavedAnswers(), loadProfile(), checkAdmin()]);
   }
   showAccount();
 
@@ -48,6 +49,13 @@ async function loadProfile() {
     .abortSignal(AbortSignal.timeout(10000))
     .single();
   profile = data; // null if it could not be loaded
+}
+
+// Asks the database whether this person is the admin.
+// This only decides who sees the button. The database protects the admin page itself.
+async function checkAdmin() {
+  const { data } = await db.rpc("is_admin").abortSignal(AbortSignal.timeout(10000));
+  showAdminButton = data === true;
 }
 
 // Gives back "Asha (asha_1)", or only one of the two names if the other is missing.
@@ -114,7 +122,16 @@ function showAccount() {
     else link.textContent = profile.username ? fullName(profile) : "Choose a username";
     button.textContent = "Log out";
     button.onclick = logOut;
-    area.append(link, button);
+    area.append(link);
+
+    if (showAdminButton) {
+      const admin = document.createElement("a");
+      admin.textContent = "Admin";
+      admin.href = "admin.html";
+      admin.className = "button";
+      area.append(admin);
+    }
+    area.append(button);
   } else {
     button.textContent = "Log in with Google";
     button.onclick = logIn;
