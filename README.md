@@ -15,7 +15,7 @@ There is no server that runs code. Everything happens in the student's browser:
 3. The program runs in a Web Worker, which is a background script. If it runs for more than 2 seconds, the page stops it.
 4. **Run** uses your own input. **Submit** runs every test and compares the output. Extra spaces at the end of a line and extra empty lines at the end are ignored.
 
-Code and solved questions are saved in the browser with `localStorage`.
+Without login, code and solved questions are saved in the browser with `localStorage`. Students who log in with Google also get their solved questions, and the code that solved them, saved in a Supabase database. Row Level Security rules in the database let each student read and add only their own rows.
 
 ## Files
 
@@ -28,7 +28,10 @@ Code and solved questions are saved in the browser with `localStorage`.
 | `c-runner.js` | Starts the two workers and handles the time limit |
 | `compiler-worker.js` | Compiles C code |
 | `runner-worker.js` | Runs one compiled program |
-| `storage.js` | Saves code and solved questions |
+| `storage.js` | Remembers code and solved questions |
+| `account.js` | Login, and saving solved questions to the account |
+| `config.js` | The address and public key of the Supabase project |
+| `database.sql` | The database tables and security rules |
 | `style.css` | Colours and layout |
 
 ## Run it on your computer
@@ -45,4 +48,5 @@ Then open http://localhost:8000
 
 - [YoWASP Clang](https://github.com/YoWASP/clang)
 - [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim)
+- [Supabase](https://supabase.com/)
 - [CodeMirror 5](https://codemirror.net/5/)

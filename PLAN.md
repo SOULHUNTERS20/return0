@@ -68,11 +68,15 @@ JSCPP was also tested and rejected. It failed on `int main(void)`, `%lf`, `scanf
 - Test every question with a correct solution and a wrong one
 - README with a screenshot and how it works
 
-### Phase 2: login and saved progress
+### Phase 2: login and saved progress (code built, Supabase and Google not set up yet)
 
 - Supabase login with Google
 - Tables: profiles, questions, submissions
 - Turn on Row Level Security so students can only write their own rows
+- A submission is one row per solved question. The first correct answer is kept, and the database fills in the person and the time.
+- Unfinished code stays in the browser. Only solved code goes to the account.
+- Work solved before logging in is not counted until the student presses Submit again.
+- When adding a question, add it to `questions.js` and to the `questions` table.
 
 ### Phase 3: leaderboard
 
