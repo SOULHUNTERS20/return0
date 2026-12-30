@@ -2,7 +2,8 @@
 // As on the admin page, the database refuses changes from anyone else.
 
 let current = null;     // the saved question being edited, or null for a new one
-let checkedTests = "";  // the tests that my solution last passed
+let solutions = {};     // the saved solutions, like { "id-card": "#include..." }
+let checked = "";       // the solution and tests that last passed together
 let changed = false;    // true if something is not saved yet
 
 function byId(name) {
@@ -27,7 +28,7 @@ async function start() {
     return;
   }
   // Never edit the backup copy: it may be older than the database.
-  if (error || !(await loadQuestions())) {
+  if (error || !(await loadQuestions()) || !(await loadSolutions())) {
     show("message", "The questions could not be loaded. Refresh the page to try again.", "fail");
     return;
   }
@@ -42,7 +43,7 @@ async function start() {
   byId("check").onclick = checkSolution;
   byId("form").onsubmit = save;
   byId("form").oninput = (event) => {
-    if (event.target.id !== "choose" && event.target.id !== "solution") changed = true;
+    if (event.target.id !== "choose") changed = true;
   };
   // Ask before leaving the page with unsaved work.
   window.onbeforeunload = () => (changed ? false : undefined);
@@ -53,6 +54,17 @@ async function start() {
       byId("check").disabled = false;
     })
     .catch(() => show("check-status", "The compiler did not load. Refresh the page to try again.", "fail"));
+}
+
+async function loadSolutions() {
+  const { data, error } = await db.from("solutions").select("question_id, code");
+  if (error) return false;
+  for (const row of data) solutions[row.question_id] = row.code;
+  return true;
+}
+
+function savedSolution() {
+  return (current && solutions[current.id]) || "";
 }
 
 // ---------- Choosing a question ----------
@@ -82,7 +94,7 @@ function changeQuestion() {
 function openQuestion(question) {
   current = question;
   changed = false;
-  checkedTests = "";
+  checked = "";
 
   byId("choose").value = question ? question.id : "";
   byId("title").value = question ? question.title : "";
@@ -91,7 +103,7 @@ function openQuestion(question) {
   byId("input-info").value = question ? question.input : "";
   byId("output-info").value = question ? question.output : "";
   byId("published").checked = question ? question.published : false;
-  byId("solution").value = "";
+  byId("solution").value = savedSolution();
   byId("check-details").hidden = true;
   show("check-status", "");
   show("save-status", "");
@@ -157,6 +169,7 @@ function problemWithTests(tests) {
 // Compiles my solution and runs it on every test.
 async function checkSolution() {
   const tests = readTests();
+  const code = byId("solution").value;
   const problem = problemWithTests(tests);
   byId("check-details").hidden = true;
   if (problem) {
@@ -167,7 +180,7 @@ async function checkSolution() {
   byId("check").disabled = true;
   show("check-status", "Checking...");
   const failures = [];
-  const { program, messages } = await compileC(byId("solution").value);
+  const { program, messages } = await compileC(code);
   if (program) {
     for (let i = 0; i < tests.length; i++) {
       const result = await runTest(program, tests[i]);
@@ -185,7 +198,7 @@ async function checkSolution() {
     show("check-status", failures.length + " of " + tests.length + " tests failed. Is the solution wrong, or the test?", "fail");
     showDetails(failures.join("\n\n"));
   } else {
-    checkedTests = testsAsText(tests);
+    checked = code + testsAsText(tests);
     show("check-status", "Your solution passes all " + tests.length + " tests.", "pass");
   }
 }
@@ -227,11 +240,13 @@ async function save(event) {
     return;
   }
 
-  // Students must never get a wrong test, so published tests need a solution that passes them.
+  // Students must never get a wrong test or a wrong solution, so when publishing they must pass together.
+  const code = byId("solution").value;
+  const codeChanged = code !== savedSolution();
   const testsChanged = !current || testsAsText(tests) !== testsAsText(current.tests);
-  const alreadyChecked = current && current.published && !testsChanged;
-  if (question.published && !alreadyChecked && checkedTests !== testsAsText(tests)) {
-    show("save-status", "Before publishing, check your solution with these tests. Or untick Published to save a draft.", "fail");
+  const alreadyChecked = current && current.published && !testsChanged && !codeChanged;
+  if (question.published && !alreadyChecked && checked !== code + testsAsText(tests)) {
+    show("save-status", "Press Check my solution first, because the tests or the solution changed. Or untick Published to save a draft.", "fail");
     return;
   }
 
@@ -252,6 +267,8 @@ async function save(event) {
     return;
   }
 
+  const solutionSaved = !codeChanged || !code.trim() || (await saveSolution(id, code));
+
   // Keep our list the same as the database.
   const wasPublished = current && current.published;
   if (current) {
@@ -260,12 +277,25 @@ async function save(event) {
     current = { id: id, ...question };
     QUESTIONS.push(current);
   }
-  changed = false;
+  changed = !solutionSaved;
   showChoices();
   byId("choose").value = id;
   showLink();
 
+  if (!solutionSaved) {
+    show("save-status", "The question was saved, but not your solution. Press Save again.", "fail");
+    return;
+  }
+
   let text = question.published ? "Saved. Students can see it now." : "Saved as a draft. Only you can see it.";
   if (wasPublished && testsChanged) text += ' The tests changed, so open "Check answers" and press "Check everything again".';
   show("save-status", text, "pass");
+}
+
+// Adds the solution, or replaces the old one. Gives back true if it was saved.
+async function saveSolution(id, code) {
+  const { error } = await db.from("solutions").upsert({ question_id: id, code: code }).abortSignal(AbortSignal.timeout(10000));
+  if (error) return false;
+  solutions[id] = code;
+  return true;
 }

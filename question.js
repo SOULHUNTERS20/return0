@@ -67,6 +67,8 @@ function startEditor() {
   byId("offer-login").onclick = logIn; // in account.js
   byId("submit").onclick = () => work(editor.getValue(), checkAllTests);
 
+  showSolution(); // they may have solved it on an earlier day
+
   loadCompiler((percent) => showStatus("Loading the C compiler: " + percent + "% (slow only the first time)"))
     .then(() => {
       showStatus(accountProblem || "Ready.", accountProblem ? "fail" : "");
@@ -131,6 +133,7 @@ async function checkAllTests(program, code) {
     if (saved) {
       showStatus("Solved! All " + total + " tests passed.", "pass");
       showNext();
+      showSolution();
       byId("login-offer").hidden = !db || Boolean(user); // only for people who are not logged in
       celebrate();
     } else {
@@ -151,6 +154,17 @@ function showNext() {
   byId("next").textContent = next ? "Next: " + next.title + " →" : "You solved everything! See all questions →";
   byId("next").href = next ? "question.html?id=" + next.id : "index.html";
   byId("next").hidden = false;
+}
+
+// Shows the model solution to a logged-in student who has solved this question.
+// The lock is in the database: before that, it doesn't send the solution at all.
+async function showSolution() {
+  if (!user || !savedAnswers[id]) return;
+  const { data } = await db.from("solutions").select("code").eq("question_id", id).maybeSingle();
+  if (!data) return; // this question has no model solution
+
+  CodeMirror.runMode(data.code, "text/x-csrc", byId("solution")); // adds the colours
+  byId("solution-area").hidden = false;
 }
 
 // Lets zeros fall down the page for a moment, because return 0 means success.

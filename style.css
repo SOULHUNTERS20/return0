@@ -161,6 +161,10 @@ pre { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--soft
 .party span:nth-child(4n) { color: #84cdfa; }
 @keyframes fall { to { transform: translateY(110vh) rotate(260deg); } }
 
+#solution-area { margin-top: 16px; padding: 4px 20px; border: 1px solid var(--line); border-radius: 12px; }
+#solution-area p { color: var(--quiet); }
+#solution { margin-bottom: 16px; padding: 0; background: none; }
+
 /* Colours inside the code editor */
 .CodeMirror { height: 340px; border: 1px solid var(--line); border-radius: 12px; background: #1d1f25; color: #f1f2f5; font: 16px/1.6 var(--code); }
 .CodeMirror-focused { border-color: var(--yellow); }
