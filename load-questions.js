@@ -14,6 +14,10 @@ async function loadQuestions() {
   if (error || data.length === 0) return false;
 
   QUESTIONS.length = 0; // empty the backup list, then fill it with the new one
-  QUESTIONS.push(...data);
+  // Keep each topic together. A question added later goes to the end of its topic.
+  const topics = [...new Set(data.map((question) => question.topic))];
+  for (const topic of topics) {
+    QUESTIONS.push(...data.filter((question) => question.topic === topic));
+  }
   return true;
 }

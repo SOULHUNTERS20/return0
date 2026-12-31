@@ -62,7 +62,7 @@ button:hover, .button:hover { background: var(--soft); }
 .main-button { background: var(--ink); color: white; }
 .main-button:hover { background: #383b45; }
 button:active, .button:active { transform: translateY(1px); }
-button, .button, input, select, textarea, .topic li, #progress a, #solved a { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+button, .button, input, select, textarea, .topic li, #topic-links a, #solved a { transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
 button:disabled { opacity: 0.45; cursor: default; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
 
@@ -112,17 +112,23 @@ pre { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--soft
 @keyframes type { to { clip-path: inset(0); } }
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* One square for each question. It fills in when the question is solved. */
+/* One bar for each topic. It fills up as questions are solved. */
 .count { margin: 0 0 14px; font: 700 22px var(--heading); }
-#progress { display: grid; grid-template-columns: repeat(5, 58px); gap: 8px; }
-#progress a { display: grid; place-items: center; height: 58px; border: 2px solid var(--ink); border-radius: 12px; font: 700 17px var(--code); text-decoration: none; }
-#progress a:hover { background: white; }
-#progress a.solved { background: var(--ink); color: var(--yellow); }
-#progress a.failed { border-color: var(--red); background: white; color: var(--red); }
-#progress.many { grid-template-columns: repeat(8, 36px); gap: 6px; }
-#progress.many a { height: 36px; border-radius: 8px; font-size: 13px; }
+#progress { display: grid; grid-template-columns: auto 170px auto; align-items: center; gap: 8px 16px; font-size: 16px; }
+#progress a { font-weight: 600; text-decoration: none; }
+#progress a:hover { text-decoration: underline; }
+#progress span { font: 500 14px var(--code); }
+progress { appearance: none; width: 100%; height: 14px; border: 2px solid var(--ink); border-radius: 7px; background: none; overflow: hidden; }
+progress::-webkit-progress-bar { background: none; }
+progress::-webkit-progress-value { background: var(--ink); }
+progress::-moz-progress-bar { background: var(--ink); }
 
-#list { max-width: 1160px; margin: 0 auto; padding: 24px 32px 0; }
+/* Links that jump to a topic */
+#topic-links { display: flex; flex-wrap: wrap; gap: 8px; min-height: 71px; max-width: 1160px; margin: 0 auto; padding: 32px 32px 0; }
+#topic-links a { padding: 7px 12px; border-radius: 8px; background: var(--soft); font-size: 16px; font-weight: 600; text-decoration: none; }
+#topic-links a:hover { background: var(--yellow); }
+
+#list { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
 .topic { display: grid; grid-template-columns: 240px 1fr; gap: 24px 48px; padding: 36px 0; border-bottom: 1px solid var(--line); }
 .topic h2 { margin: 0 0 4px; font-size: 28px; }
 .topic p { margin: 0; color: var(--quiet); }
@@ -162,7 +168,7 @@ pre { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--soft
 .hint { margin-top: 20px; color: var(--quiet); font-size: 15px; }
 
 .question-page .workspace { padding-top: 24px; }
-.workspace { --text: #f1f2f5; --quiet: #a5aab8; --page: #22242b; --soft: #22242b; --line: #3b3e49; --edge: #747989; --green: #5fdc93; --red: #ff9384; background: var(--ink); color: var(--text); }
+.workspace { color-scheme: dark; --text: #f1f2f5; --quiet: #a5aab8; --page: #22242b; --soft: #22242b; --line: #3b3e49; --edge: #747989; --green: #5fdc93; --red: #ff9384; background: var(--ink); color: var(--text); }
 .workspace :focus-visible { outline-color: var(--yellow); }
 .workspace .main-button { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
 .workspace .main-button:hover { background: #ffd54a; }

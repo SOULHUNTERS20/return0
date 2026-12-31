@@ -38,6 +38,7 @@ function showList() {
   list.textContent = "";
   for (const topic in topics) {
     list.append(makeTopic(topic, topics[topic]));
+    document.getElementById("topic-links").append(makeTopicLink(topic));
   }
 
   if (accountProblem) {
@@ -49,7 +50,7 @@ function showList() {
 
   // If the account could not be loaded, we don't know the real progress, so don't show any.
   if (user && accountProblem) return;
-  showProgress(questions);
+  showProgress(questions, topics);
 }
 
 // Gives back "solved", "failed" (failed a recheck), "unsaved" or "new".
@@ -85,6 +86,17 @@ function makeLink(question, text) {
   return link;
 }
 
+// A link that jumps down to a topic. "If-else" gets the address #topic-if-else.
+function makeTopicLink(topic) {
+  const link = makeElement("a", topic);
+  link.href = "#" + topicId(topic);
+  return link;
+}
+
+function topicId(topic) {
+  return "topic-" + topic.toLowerCase().replaceAll(" ", "-");
+}
+
 // One topic: its name on the left, its questions on the right.
 function makeTopic(name, questions) {
   const about = document.createElement("div");
@@ -107,25 +119,26 @@ function makeTopic(name, questions) {
   }
 
   const section = makeElement("section", "", "topic");
+  section.id = topicId(name);
   section.append(about, items);
   return section;
 }
 
-// The top of the page: a button to the next question, and a square for each question (or the demo).
-function showProgress(questions) {
+// The top of the page: a button to the next question, and a bar for each topic (or the demo).
+function showProgress(questions, topics) {
   const started = questions.some((question) => question.state !== "new");
   document.getElementById("board").hidden = !started;
   document.getElementById("demo").hidden = started;
   document.getElementById("count").textContent = countSolved(questions);
 
   const progress = document.getElementById("progress");
-  if (questions.length > 30) progress.className = "many"; // smaller squares
-  for (const question of questions) {
-    const square = makeLink(question, question.number);
-    square.className = question.state;
-    square.title = question.title;
-    square.setAttribute("aria-label", question.title + (question.state === "solved" ? ", solved" : ""));
-    progress.append(square);
+  for (const topic in topics) {
+    const solved = topics[topic].filter((question) => question.state === "solved").length;
+    const bar = document.createElement("progress");
+    bar.max = topics[topic].length;
+    bar.value = solved;
+    bar.setAttribute("aria-label", topic);
+    progress.append(makeTopicLink(topic), bar, makeElement("span", solved + "/" + topics[topic].length));
   }
 
   const next = questions.find((question) => question.state !== "solved");
