@@ -49,6 +49,7 @@ Without login, code and solved questions are saved in the browser with `localSto
 | `database-leaderboard.sql` | Rules for display names, and the function that counts scores |
 | `database-admin.sql` | Rules for the admin and for failed answers |
 | `database-editor.sql` | Moves the questions and tests into the database, with rules for editing them |
+| `database-more-questions.sql` | Adds 90 more questions |
 | `database-solutions.sql` | Model solutions, locked until a student solves the question |
 | `database-usernames.sql` | Usernames that can be chosen only once |
 | `database-name-changes.sql` | Display names can be changed only once a month |
